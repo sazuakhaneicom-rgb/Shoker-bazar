@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Master Prompt Engine — শখের বাজার AI প্রমট আর্কিটেক্ট (Senior Dev Edition)</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #090e17;
+      --card-bg: #111827;
+      --card-border: #1f293d;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --brand-red: #e90707;
+      --brand-green: #10b981;
+      --brand-gold: #f59e0b;
+      --brand-teal: #085b49;
+      --accent-blue: #38bdf8;
+    }
+
+    .light {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent-blue: #0284c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Anek Bangla', 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .container {
+      width: 96%;
+      max-width: 1720px;
+      margin: 0 auto;
+      padding: 20px 0;
+    }
+
+    /* Sticky Header */
+    header {
+      background: rgba(17, 24, 39, 0.85);
+      border-bottom: 1px solid var(--card-border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .light header {
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #fdf5e4;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .badge-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: rgba(233, 7, 7, 0.15);
+      color: #ff4d4d;
+      border: 1px solid rgba(233, 7, 7, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-pill.senior {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      border: none;
+      outline: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+    }
+
+    .light .btn-secondary {
+      background: #e2e8f0;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--text-muted);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e90707, #ff5e00);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(233, 7, 7, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(233, 7, 7, 0.45);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-success:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.45);
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 1180px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      transition: border-color 0.2s ease;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .panel-title {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Presets Strip */
+    .presets-container {
+      margin-bottom: 20px;
+    }
+
+    .presets-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .preset-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--card-border);
+      padding: 12px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      text-align: left;
+      position: relative;
+    }
+
+    .preset-card:hover {
+      border-color: var(--brand-red);
+      background: rgba(233, 7, 7, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .preset-card.active {
+      border-color: var(--brand-red);
+      background: rgba(233, 7, 7, 0.12);
+      box-shadow: 0 0 0 1px var(--brand-red), 0 8px 20px rgba(233, 7, 7, 0.2);
+    }
+
+    .preset-card h4 {
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .preset-card p {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Form Controls */
+    .section-card {
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s ease;
+    }
+
+    .section-card:hover {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .section-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--card-border);
+    }
+
+    .light .section-title {
+      color: #0284c7;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-group .badge-sub {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .light .form-group .badge-sub {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .form-group .hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: var(--text-main);
+      font-size: 13.5px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .light input[type="text"], .light select, .light textarea {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    input[type="text"]:focus, select:focus, textarea:focus {
+      border-color: var(--brand-red);
+      box-shadow: 0 0 0 3px rgba(233, 7, 7, 0.15);
+    }
+
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+      padding-right: 38px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Accordion / Modules */
+    .module-box {
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .module-head {
+      padding: 13px 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+
+    .module-head:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .module-body {
+      padding: 14px 16px;
+      border-top: 1px solid var(--card-border);
+      background: rgba(0, 0, 0, 0.16);
+    }
+
+    .light .module-body {
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    /* Checkbox & Switch */
+    .checkbox-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--brand-red);
+      cursor: pointer;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Prompt Output Editor */
+    .prompt-output-container {
+      position: sticky;
+      top: 86px;
+    }
+
+    .prompt-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .prompt-textarea {
+      width: 100%;
+      height: calc(100vh - 220px);
+      min-height: 640px;
+      background: #080c14;
+      color: #38bdf8;
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.62;
+      resize: vertical;
+      white-space: pre-wrap;
+      word-break: break-word;
+      outline: none;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .light .prompt-textarea {
+      background: #0f172a;
+      color: #38bdf8;
+    }
+
+    .prompt-stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: #059669;
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Tag badges */
+    .tag {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+      font-weight: 700;
+    }
+
+    .tag-blue {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <img src="./assets/brand-icon.png" alt="Shokher-Bazar" onerror="this.src='./favicon.png'" />
+        </div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <h1 style="font-size: 19px; font-weight: 800;">Shokher-Bazar Master Prompt Engine</h1>
+            <span class="badge-pill senior">⚡ Senior Architect Edition v2.5</span>
+          </div>
+          <p style="font-size: 12px; color: var(--text-muted);">
+            সিনিয়র ওয়েব ও অ্যাপ ডেভেলপারের থিম, ফন্ট, গ্লোরসি ইফেক্টস, ল্যান্ডিং স্ট্রাকচার ও সুপার অ্যাডমিন কন্ট্রোল ব্লুপ্রিন্ট
+          </p>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button id="themeToggle" class="btn btn-secondary" title="লাইট/ডার্ক মোড পরিবর্তন">
+          🌓 থিম পরিবর্তন
+        </button>
+        <button id="quickCopyBtn" class="btn btn-success">
+          📋 প্রমট কপি করুন
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="workspace-grid">
+      
+      <!-- Left Column: Interactive Customization Controls -->
+      <div>
+        
+        <!-- Presets Selection Strip -->
+        <div class="presets-container panel">
+          <div class="presets-title">
+            <span>🌟 রেডিমেড আর্কিটেকচার প্রিসেট (One-Click Presets)</span>
+            <span class="tag">লাইভ সিঙ্ক</span>
+          </div>
+          <div class="presets-grid">
+            <div class="preset-card active" onclick="applyPreset('shokherBazar')">
+              <h4>🛍️ শখের বাজার আলটিমেট</h4>
+              <p>মাল্টিভেন্ডর + গ্লসি শিমার + দ্বৈত থিম + ১১টি অ্যাডমিন</p>
+            </div>
+            <div class="preset-card" onclick="applyPreset('fashion')">
+              <h4>👗 প্রিমিয়াম ফ্যাশন স্টোর</h4>
+              <p>এমারাল্ড টিল + লাক্সারি আইভরি + সাইজ ভ্যারিয়েন্ট</p>
+            </div>
+            <div class="preset-card" onclick="applyPreset('gadgets')">
+              <h4>📱 গ্যাজেট ও ইলেকট্রনিক্স</h4>
+              <p>সাইবার ডার্ক নিওন + স্প্লিট শোকেস + টেক স্পেক্স</p>
+            </div>
+            <div class="preset-card" onclick="applyPreset('organic')">
+              <h4>🍯 অর্গানিক ফুড ও গ্রোসারি</h4>
+              <p>ক্লাসিক ট্রাস্ট ব্যাজ + সফট এলিভেশন + দ্রুত অর্ডার</p>
+            </div>
+            <div class="preset-card" onclick="applyPreset('landing')">
+              <h4>🎯 সিঙ্গেল প্রোডাক্ট ফানেল</h4>
+              <p>হাই-কনভার্ট ল্যান্ডিং পেজ + ওয়ান-ক্লিক বাই নাও ফর্ম</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Configuration Settings Panels -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">⚙️ সিনিয়র আর্কিটেক্ট কন্ট্রোল সুইট (Architect Controls)</span>
+            <span class="tag-blue tag">১০টি কোর ডোমেইন</span>
+          </div>
+
+          <!-- Section 1: Store & Niche -->
+          <div class="section-card">
+            <div class="section-title">🏢 ১. স্টোর পরিচিতি ও বিজনেস নিশ (Store & Niche)</div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>স্টোরের নাম (বাংলা)</label>
+                <input type="text" id="storeNameBn" value="শখের বাজার" oninput="generatePrompt()" />
+              </div>
+              <div class="form-group">
+                <label>Store Name (English)</label>
+                <input type="text" id="storeNameEn" value="Shokher-Bazar" oninput="generatePrompt()" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>ট্যাগলাইন বা ব্র্যান্ড স্লোগান</label>
+              <input type="text" id="storeTagline" value="আপনার পছন্দের সবকিছু এক ঠিকানায় • ১০০% প্রিমিয়াম কোয়ালিটি" oninput="generatePrompt()" />
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label>
+                  <span>ব্যবসার নিশ ও প্রোডাক্ট ক্যাটাগরি</span>
+                  <span class="badge-sub">Category Architecture</span>
+                </label>
+                <select id="storeNiche" onchange="generatePrompt()">
+                  <option value="multivendor">অল-ইন-ওয়ান মাল্টি ক্যাটাগরি ই-কমার্স (ফ্যাশন, ইলেকট্রনিক্স, হোম)</option>
+                  <option value="fashion">মেনস ও উইমেন্স প্রিমিয়াম ফ্যাশন / ক্লথিং স্টোর</option>
+                  <option value="gadgets">স্মার্ট গ্যাজেটস, ইলেকট্রনিক্স ও মোবাইল এক্সেসরিজ</option>
+                  <option value="organic">খাঁটি অর্গানিক ফুড, ঘি, মধু ও স্বাস্থ্যকর গ্রোসারি</option>
+                  <option value="cosmetics">লাক্সারি বিউটি, স্কিনকেয়ার ও কসমেটিক্স</option>
+                  <option value="single_product">একক পণ্য সেলস ল্যান্ডিং পেজ (Single Product Sales Funnel)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>কাস্টমার কেয়ার ও হোয়াটসঅ্যাপ নম্বর</label>
+                <input type="text" id="storePhone" value="01700000000" oninput="generatePrompt()" />
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label>ডেলিভারি চার্জ ও শিপিং পলিসি</label>
+              <input type="text" id="deliveryConfig" value="ঢাকার ভেতরে ৬০ টাকা, ঢাকার বাইরে ১২০ টাকা (৯৯৯+ টাকার অর্ডারে ফ্রি ডেলিভারি)" oninput="generatePrompt()" />
+            </div>
+          </div>
+
+          <!-- Section 2: Theme System Architecture -->
+          <div class="section-card">
+            <div class="section-title">🌓 ২. থিম আর্কিটেকচার ও কালার গ্রেডিং (Theme & Color Grading)</div>
+            
+            <div class="grid-2">
+              <div class="form-group">
+                <label>
+                  <span>থিম আর্কিটেকচার মোড</span>
+                  <span class="badge-sub">Theme Strategy</span>
+                </label>
+                <select id="themeArchitecture" onchange="generatePrompt()">
+                  <option value="hybrid_dual" selected>🌓 স্বয়ংক্রিয় লাইট ও ডার্ক হাইব্রিড (Class-based ThemeContext with auto OS sync & manual toggle)</option>
+                  <option value="cyber_dark_neon">🌌 আল্ট্রা-মডার্ন ডার্ক ও নিওন সাইবার স্লেট (Deep Obsidian #090e17 + Cyber Accents)</option>
+                  <option value="luxury_ivory_light">🥛 লাক্সারি আইভরি ও ক্লাসি পিওর হোয়াইট (Soft Cream #fdfbf7 + Clean White Cards)</option>
+                  <option value="emerald_royal">🌲 রয়্যাল এমারাল্ড গ্রিন ও গোল্ডেন স্লেট (Deep Pine #085b49 + Antique Gold)</option>
+                  <option value="midnight_crimson">🍷 ডিপ মিডনাইট ব্ল্যাক ও ব্লাড রেড (#0b0c10 + #e90707)</option>
+                </select>
+                <p class="hint">সিনিয়র ডেভেলপার রুল: হেডারে টগল বাটন থাকবে এবং ব্রাউজারের রিফ্রেশেও থিম চয়েস মনে রাখবে।</p>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <span>কালার গ্রেডিং ও অ্যাকসেন্ট প্যালেট</span>
+                  <span class="badge-sub">Color Grading</span>
+                </label>
+                <select id="colorPalette" onchange="generatePrompt()">
+                  <option value="crimson_gold" selected>🔥 ক্রিমসন রেড (#e90707) + অ্যাম্বার গোল্ড (#f59e0b) — এনার্জেটিক ও হাই-কনভার্সন (শখের বাজার)</option>
+                  <option value="emerald_luxury">💎 ডিপ এমারাল্ড টিল (#085b49) + গোল্ডেন লাক্সারি (#eab308) + আইভরি — অর্গানিক ও ট্রাস্টেড</option>
+                  <option value="royal_navy_orange">⚓ রয়্যাল নেভি ব্লু (#1e2939) + ভাইব্রেন্ট ইলেকট্রিক অরেঞ্জ (#ff5e00) — নির্ভরযোগ্য ও করপোরেট</option>
+                  <option value="luxury_black_gold">👑 অবসিডিয়ান ব্ল্যাক (#090e17) + শ্যাম্পেন মেটালিক গোল্ড (#d97706) — আল্ট্রা ভিআইপি লাক্সারি</option>
+                  <option value="cyber_purple_cyan">⚡ সাইবার পার্পল (#7c3aed) + ইলেকট্রিক সাইয়ান (#06b6d4) — গ্যাজেটস, টেক ও ইউথ</option>
+                  <option value="rose_blush_coral">🌸 রোজ গোল্ড (#f43f5e) + প্যাস্টেল কোরাল (#fb923c) — বিউটি ও ফ্যাশন</option>
+                </select>
+                <p class="hint">অ্যাকসেন্ট কালার বাটনে, ডিসকাউন্ট ব্যাজে এবং সেলিব্রেশন এলিমেন্টে নজরকাড়া প্রভাব ফেলবে।</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Typography & Heading System -->
+          <div class="section-card">
+            <div class="section-title">🔤 ৩. টাইপোগ্রাফি, ফন্ট পেয়ারিং ও হেডিং স্টাইল (Typography System)</div>
+            
+            <div class="grid-2">
+              <div class="form-group">
+                <label>
+                  <span>বাংলা ও ইংরেজি ফন্ট পেয়ারিং ইঞ্জিন</span>
+                  <span class="badge-sub">Font Pairing</span>
+                </label>
+                <select id="fontPairing" onchange="generatePrompt()">
+                  <option value="anek_poppins" selected>Anek Bangla (বোল্ড ও মডার্ন বাংলা) + Poppins (শার্প ইংরেজি ও ডিজিট) [Recommended]</option>
+                  <option value="siliguri_inter">Hind Siliguri (ক্লিন ও টেকনিক্যাল পঠনযোগ্যতা) + Inter (সফট ও ব্যালান্সড)</option>
+                  <option value="noto_playfair">Noto Serif Bengali (এলিগ্যান্ট ট্র্যাডিশনাল বাংলা) + Playfair Display (জুয়েলারি/লাক্সারি)</option>
+                  <option value="kalpurush_roboto">Kalpurush (মিনিমালিস্ট ও ট্র্যাডিশনাল বাংলা) + Roboto (স্মুথ রিডিং)</option>
+                  <option value="tiro_montserrat">Tiro Bangla (প্রকাশনা ও মার্জিত স্টাইল) + Montserrat (আধুনিক বোল্ড)</option>
+                </select>
+                <p class="hint">গুগল ফন্টস থেকে স্বয়ংক্রিয়ভাবে অপ্টিমাইজড ওয়েট (400, 500, 600, 700, 800) লোড হবে।</p>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <span>হেডিং ও টাইপোগ্রাফি ট্রিটমেন্ট</span>
+                  <span class="badge-sub">Heading Styling</span>
+                </label>
+                <select id="headingStyle" onchange="generatePrompt()">
+                  <option value="bold_gradient_shine" selected>💥 এক্সট্রা বোল্ড (Font Weight 800) + অ্যাকসেন্ট শব্দে ডায়নামিক টেক্সট-গ্র্যাডিয়েন্ট শাইন (bg-clip-text)</option>
+                  <option value="sleek_clean_modern">✨ স্লিক ও মডার্ন সেমি-বোল্ড (Font Weight 600-700) + সুষম লাইন-হাইট ও ওয়াইড ট্র্যাকিং</option>
+                  <option value="classic_underlined_badge">🏷️ ক্লাসিক মার্জিত উইথ বটম অ্যাকসেন্ট কালার বার ও ক্যাটাগরি ব্যাজ</option>
+                  <option value="luxury_serif_minimal">👑 লাক্সারি সেন্ট্রাল সেরিপ উইথ গোল্ডেন সাব-হেডিং ও ডেকোরেটিভ ডিভাইডার</option>
+                </select>
+                <p class="hint">হেডলাইন দেখার সাথে সাথেই কাস্টমারের দৃষ্টি পণ্যের অফার ও নামের দিকে আকৃষ্ট হবে।</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 4: Visual Surface, Glassmorphism & Hero Presentation -->
+          <div class="section-card">
+            <div class="section-title">✨ ৪. ইউআই সারফেস, গ্লসি শিমার ও ল্যান্ডিং লেআউট (UI Finish & Hero Architecture)</div>
+            
+            <div class="grid-2">
+              <div class="form-group">
+                <label>
+                  <span>ইউআই সারফেস ফিনিশ ও গ্লাস ইফেক্ট</span>
+                  <span class="badge-sub">Visual Finish</span>
+                </label>
+                <select id="uiVisualFinish" onchange="generatePrompt()">
+                  <option value="glossy_glassmorphism" selected>🔮 ডায়াগোনাল গ্লসি শিমার আলো (Diagonal Gloss Light Sweep) + ফ্রস্টেড গ্লাস (Backdrop Blur 16px) + সূক্ষ্ম বর্ডার</option>
+                  <option value="elevated_soft_depth">🪐 সফট এলিভেশন ও থ্রি-ডি শ্যাডো গ্লো (Multi-Layer Ambient Depth & Smooth Hover Lift)</option>
+                  <option value="minimal_clean_flat">📐 শার্প ১৬ পিক্সেল রাউন্ডেড ফ্ল্যাট মিনিমালিজম (Crisp 1px Slate Border, Zero Distraction)</option>
+                  <option value="cyber_neon_glow">⚡ ডার্ক নিওন এজ ইলুমিনেশন ও হাই-কনট্রাস্ট কার্ড আউটলাইন গ্লো</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <span>হিরো সেকশন ও ল্যান্ডিং প্রেজেন্টেশন</span>
+                  <span class="badge-sub">Hero Layout</span>
+                </label>
+                <select id="heroArchitecture" onchange="generatePrompt()">
+                  <option value="cinematic_slider_grid" selected>🎬 ফুল-উইডথ সিনেমাটিক স্লাইডার + পাশে ২-কলাম প্রোমো ব্যানার গ্রিড (শখের বাজার ডিফল্ট)</option>
+                  <option value="single_product_funnel">🎯 ল্যান্ডিং পেজ স্পেশাল: পণ্যের ৩ডি ভিউ + অফার কাউন্টডাউন + ওয়ান-ক্লিক বাই নাও ফর্ম</option>
+                  <option value="minimal_headline_centered">🏛️ মিনিমালিস্ট সেন্ট্রাল হেডলাইন + ভিডিও ব্যানার ব্যাকগ্রাউন্ড + ট্রাস্ট ব্যাজেস</option>
+                  <option value="split_screen_showcase">📱 স্প্লিট স্ক্রিন: বাঁয়ে ডায়নামিক টেক্সট ও ডিসকাউন্ট ভাউচার, ডানে ফ্লোটিং কার্ডস</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label>
+                  <span>হেডার ও ন্যাভিগেশন আর্কিটেকচার</span>
+                  <span class="badge-sub">Navigation</span>
+                </label>
+                <select id="headerArchitecture" onchange="generatePrompt()">
+                  <option value="sticky_mega_search" selected>🧭 স্টিকি ফ্লুয়েন্ট হেডার: লাইভ সার্চ বার, ক্যাটাগরি ড্রপডাউন, লাইট/ডার্ক টগল, উইশলিস্ট ও কার্ট ড্রয়ার</option>
+                  <option value="centered_brand_minimal">🏷️ সেন্ট্রাল ব্র্যান্ড লোগো, নিচে হরিজন্টাল ক্যাটাগরি স্ট্রিপ ও স্লিম ন্যাভবার</option>
+                  <option value="landing_focused_nav">🚀 ল্যান্ডিং পেজ ন্যাভ: ডিরেক্ট কল বাটন + সরাসরি অর্ডার বাটন + ফ্লোটিং কার্ট</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <span>মোশন ও অ্যানিমেশন প্রোফাইল</span>
+                  <span class="badge-sub">Motion FX</span>
+                </label>
+                <select id="motionProfile" onchange="generatePrompt()">
+                  <option value="balanced_cinematic" selected>🎞️ সিনেমাটিক ও স্মুথ: স্ক্রল-রিভিল (translateY 28px) + কার্ড হোভার লিফট + গ্লসি শিমার আলো</option>
+                  <option value="high_energy_playful">⚡ হাই-এনার্জি: বাটন মাইক্রো-প্রেস (active:scale-95), স্প্রিং বাউন্স ও ফাস্ট ট্রানজিশন</option>
+                  <option value="calm_luxury_fade">🕊️ শান্ত ও লাক্সারি: সফট অপাসিটি ফেড-ইন, কোনো অতিরিক্ত বাউন্স ছাড়া</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 5: Super Admin Live CMS Architecture -->
+          <div class="section-card">
+            <div class="section-title">🎛️ ৫. সুপার অ্যাডমিন লাইভ কাস্টমাইজেবিলিটি (Live Editable in Super Admin)</div>
+            
+            <div class="form-group">
+              <label>
+                <span>সুপার অ্যাডমিন লাইভ কাস্টমাইজেশন আর্কিটেকচার</span>
+                <span class="badge-sub">CMS Architecture</span>
+              </label>
+              <select id="adminCmsArchitecture" onchange="generatePrompt()">
+                <option value="full_dynamic_live_cms" selected>🎛️ ১০০% ডায়নামিক লাইভ CMS: থিম কালার, ফন্ট পেয়ারিং, হেডার টেক্সট, ব্যানার, পলিসি পেজ, লোগো ও ডেলিভারি চার্জ কোনো কোড না ছুঁয়েই সরাসরি ব্রাউজারে সুপার অ্যাডমিন থেকে লাইভ এডিট ও সেভ করা যাবে!</option>
+                <option value="standard_ecommerce_admin">📦 স্ট্যান্ডার্ড ই-কমার্স অ্যাডমিন: শুধুমাত্র প্রোডাক্টস, স্টক, ক্যাটাগরি, কুপন ও অর্ডার ম্যানেজমেন্ট।</option>
+              </select>
+              <p class="hint">প্রফেশনাল ডেভেলপার নীতি: কোনো কালার কোড বা টেক্সট হার্ডকোড থাকবে না; সমস্ত ডেটা LocalStorage / রিঅ্যাক্ট কন্টেক্সট থেকে লাইভ রি-রেন্ডার হবে।</p>
+            </div>
+          </div>
+
+          <!-- Module Feature Checkboxes Accordion -->
+          <div style="margin-top: 18px;">
+            <div class="presets-title">
+              <span>🧩 অ্যাডভান্সড ফিচার ও আর্কিটেকচারাল মডিউল টগলস</span>
+            </div>
+
+            <!-- Module 1: Animations & WhatsApp -->
+            <div class="module-box">
+              <div class="module-head" onclick="toggleModule('mod1')">
+                <span>✨ অ্যানিমেশন, গ্লসি শিমার ও হোয়াটসঅ্যাপ ৩ডি মোশন</span>
+                <span>▾</span>
+              </div>
+              <div id="mod1" class="module-body">
+                <label class="checkbox-item">
+                  <input type="checkbox" id="chkScrollReveal" checked onchange="generatePrompt()">
+                  <span>IntersectionObserver স্ক্রল-রিভিল অ্যানিমেশন (নিচে নামলে সেকশন ও কার্ড মসৃণভাবে translateY(28px) ➔ 0 ভেসে উঠবে)</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="chkCardHover" checked onchange="generatePrompt()">
+                  <span>প্রোডাক্ট কার্ড লিফট (-translate-y-2), ক্রিমসন শ্যাডো গ্লো ও কোনাকুনি গ্লসি শিমার আলো বয়ে যাওয়া (Diagonal Gloss Light Sweep)</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="chkWaFloat" checked onchange="generatePrompt()">
+                  <span>৩ স্তরের স্ট্যাগার্ড এমারাল্ড রিপল ওয়েভ (@keyframes waRippleOut) ও গ্লো হ্যালোসহ ৩ডি ফ্লোটিং হোয়াটসঅ্যাপ বাটন (স্ক্রল-টু-টপের উপরে পারফেক্ট মার্জিন)</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="chkWaCta" checked onchange="generatePrompt()">
+                  <span>প্রোডাক্ট ও কন্টাক্ট পেজে ডিরেক্ট ৩ডি হোয়াটসঅ্যাপ বাটন (কোনো ফোন নম্বর ছাড়া শুধু স্পষ্ট ৩ডি লোগো ও গ্লাস-শাইন অ্যানিমেশন)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Module 2: Checkout & Order Completion -->
+            <div class="module-box">
+              <div class="module-head" onclick="toggleModule('mod2')">
+                <span>🎉 চেকআউট, প্রসেসিং ও সেলিব্রেশন সিস্টেম (Order Completion Flow)</span>
+                <span>▾</span>
+              </div>
+              <div id="mod2" class="module-body">
+                <label class="checkbox-item">
+                  <input type="checkbox" id="chkCheckoutModal" checked onchange="generatePrompt()">
+                  <span>মাল্টি-স্টেজ চেকআউট প্রসেসিং মোডাল (১. স্টক যাচাই ➔ ২. মেমো প্রস্তুতি ➔ ৩. কনফার্মেশন ৩টি ধাপে অ্যানিমেশন)</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="chkConfetti" checked onchange="generatePrompt()">
+                  <span>অর্ডার সফল হলে স্ক্রিনজুড়ে ফুলস্ক্রিন রঙিন কনফেটি বাস্ট ও সেলিব্রেশন কাইম সাউন্ড (HTML5 Canvas Confetti + Web Audio API)</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="chkSuccessModal" checked onchange="generatePrompt()">
+                  <span>অর্ডার সাকসেস সেলিব্রেশন কার্ড (অর্ডার নম্বর #SB-... কপি বাটন, মোট টাকা, এবং ৪-ধাপ লাইভ ট্র্যাকিং টাইমলাইন)</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="chkDigitalInvoice" checked onchange="generatePrompt()">
+                  <span>অফিসিয়াল এক্সিকিউটিভ ডিজিটাল ক্যাশ মেমো / ইনভয়েস (DigitalInvoice.jsx — প্রিন্ট ও PDF সেভ বাটনসহ A4 রেডি)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Module 3: Super Admin Panel -->
+            <div class="module-box">
+              <div class="module-head" onclick="toggleModule('mod3')">
+                <span>🛡️ সুপার অ্যাডমিন কন্ট্রোল প্যানেল (Super Admin Panel - 11 Modules)</span>
+                <span>▾</span>
+              </div>
+              <div id="mod3" class="module-body">
+                <label class="checkbox-item">
+                  <input type="checkbox" id="chkAdmin" checked onchange="generatePrompt()">
+                  <span>১১টি পূর্ণাঙ্গ অ্যাডমিন মডিউল অন্তর্ভুক্ত থাকবে (/admin রাউটে ড্যাশবোর্ড, প্রোডাক্টস, ক্যাটাগরি, ব্যানার, অর্ডার, কুপন, পেজ CMS, লোগো, সেটিংস, মেসেজ, রিভিউ)</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="chkOrderManage" checked onchange="generatePrompt()">
+                  <span>অর্ডার ম্যানেজার: অর্ডারের ঠিকানা লাইভ এডিট, স্ট্যাটাস ড্রপডাউন (পেন্ডিং, কনফার্মড, প্রসেসিং, ডেলিভার্ড), এবং বাতিল করার কারণ সংরক্ষণ</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="chkLogoManage" checked onchange="generatePrompt()">
+                  <span>লোগো ও ব্র্যান্ডিং ম্যানেজার: হেডার লোগো, ফুটার লোগো ও ব্রাউজার ট্যাব Favicon লাইভ আপলোড ও প্রিভিউ</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="chkPagesCms" checked onchange="generatePrompt()">
+                  <span>পেজ ও পলিসি CMS: আমাদের সম্পর্কে, কন্টাক্ট, রিটার্ন ও ডেলিভারি পলিসি লাইভ এডিটিং ও নতুন পেজ ক্রিয়েশন</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Module 4: Tech Stack & Architecture -->
+            <div class="module-box">
+              <div class="module-head" onclick="toggleModule('mod4')">
+                <span>💻 টেকনিক্যাল ফ্রেমওয়ার্ক ও ডেভ স্ট্যান্ডার্ডস</span>
+                <span>▾</span>
+              </div>
+              <div id="mod4" class="module-body">
+                <label class="checkbox-item">
+                  <input type="checkbox" id="chkReactVite" checked onchange="generatePrompt()">
+                  <span>React 19 + Vite 6 + Tailwind CSS v4 + React Router DOM v7 + Lucide Icons + Swiper.js</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="chkWideLayout" checked onchange="generatePrompt()">
+                  <span>প্রশস্ত আর্কিটেকচার (width: 95%; max-width: 1760px; বড় ডিসপ্লেতে প্রিমিয়াম দৃশ্যমানতা ও মোবাইলে নো-ওভারফ্লো)</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="chkLocalStorage" checked onchange="generatePrompt()">
+                  <span>রিঅ্যাক্ট কনটেক্সট + ব্রাউজার LocalStorage স্কিমা পারসিস্টেন্স (কোনো ডেটা ব্যাকএন্ড ছাড়াই রিফ্রেশে অটুট)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right Column: Live Master Prompt Output & Toolbar -->
+      <div class="prompt-output-container">
+        <div class="panel">
+          
+          <div class="prompt-toolbar">
+            <div>
+              <h3 style="font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+                <span>📋 জেনারেটেড সিনিয়র মাস্টার প্রমট</span>
+                <span class="tag">AI Ready</span>
+              </h3>
+              <p style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">
+                যেকোনো এআই (Antigravity, Claude, ChatGPT, Cursor) এ এই প্রমটটি পেস্ট করলেই হুবহু আর্কিটেকচার বিল্ড হবে।
+              </p>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <button class="btn btn-secondary" onclick="downloadPromptFile()" title="প্রমট ফাইল ডাউনলোড (.md)">
+                📥 ডাউনলোড (.md)
+              </button>
+              <button class="btn btn-primary" onclick="copyMasterPrompt()" title="ক্লিপবোর্ডে কপি করুন">
+                📋 কপি করুন
+              </button>
+            </div>
+          </div>
+
+          <!-- Prompt Textarea -->
+          <textarea id="promptOutput" class="prompt-textarea" spellcheck="false"></textarea>
+
+          <!-- Word / Char Count Footer -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--card-border);">
+            <div class="prompt-stats">
+              <span id="wordCount">০ শব্দ</span>
+              <span>•</span>
+              <span id="charCount">০ অক্ষর</span>
+              <span>•</span>
+              <span style="color: #10b981;">✓ ১০০% কমপ্লিট স্পেক্স</span>
+            </div>
+            <div>
+              <button class="btn btn-secondary" style="padding: 5px 12px; font-size: 12px;" onclick="resetDefaults()">
+                🔄 রিসেট
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <span>✅ মাস্টার প্রমট সফলভাবে ক্লিপবোর্ডে কপি হয়েছে!</span>
+  </div>
+
+  <script>
+    // Theme toggle
+    const themeToggleBtn = document.getElementById('themeToggle');
+    themeToggleBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      document.documentElement.classList.toggle('light');
+    });
+
+    // Accordion toggle
+    function toggleModule(id) {
+      const el = document.getElementById(id);
+      if (el.style.display === 'none') {
+        el.style.display = 'block';
+      } else {
+        el.style.display = 'none';
+      }
+    }
+
+    // Presets
+    const presets = {
+      shokherBazar: {
+        nameBn: 'শখের বাজার',
+        nameEn: 'Shokher-Bazar',
+        tagline: 'আপনার পছন্দের সবকিছু এক ঠিকানায় • ১০০% প্রিমিয়াম কোয়ালিটি',
+        niche: 'multivendor',
+        themeArchitecture: 'hybrid_dual',
+        palette: 'crimson_gold',
+        fontPairing: 'anek_poppins',
+        headingStyle: 'bold_gradient_shine',
+        uiVisualFinish: 'glossy_glassmorphism',
+        heroArchitecture: 'cinematic_slider_grid',
+        headerArchitecture: 'sticky_mega_search',
+        motionProfile: 'balanced_cinematic',
+        adminCmsArchitecture: 'full_dynamic_live_cms',
+        phone: '01700000000',
+        delivery: 'ঢাকার ভেতরে ৬০ টাকা, ঢাকার বাইরে ১২০ টাকা (৯৯৯+ টাকার অর্ডারে ফ্রি ডেলিভারি)',
+      },
+      fashion: {
+        nameBn: 'অভিজাত্য ফ্যাশন হাউজ',
+        nameEn: 'Abhizatto Fashion',
+        tagline: 'ঐতিহ্য ও আধুনিকতার মেলবন্ধন • প্রিমিয়াম পাঞ্জাবি, শাড়ি ও ওয়েস্টার্ন পোশাক',
+        niche: 'fashion',
+        themeArchitecture: 'hybrid_dual',
+        palette: 'emerald_luxury',
+        fontPairing: 'anek_poppins',
+        headingStyle: 'sleek_clean_modern',
+        uiVisualFinish: 'glossy_glassmorphism',
+        heroArchitecture: 'cinematic_slider_grid',
+        headerArchitecture: 'sticky_mega_search',
+        motionProfile: 'balanced_cinematic',
+        adminCmsArchitecture: 'full_dynamic_live_cms',
+        phone: '01800000000',
+        delivery: 'সারাদেশে হোম ডেলিভারি মাত্র ৬০ টাকা • ফ্রি এক্সচেঞ্জ গ্যারান্টি',
+      },
+      gadgets: {
+        nameBn: 'গ্যাজেট নোভা বাংলাদেশ',
+        nameEn: 'Gadget Nova BD',
+        tagline: 'স্মার্ট লাইফস্টাইল ও অরিজিনাল টেক গ্যাজেটসের বিশ্বস্ত গন্তব্য',
+        niche: 'gadgets',
+        themeArchitecture: 'cyber_dark_neon',
+        palette: 'cyber_purple_cyan',
+        fontPairing: 'siliguri_inter',
+        headingStyle: 'bold_gradient_shine',
+        uiVisualFinish: 'cyber_neon_glow',
+        heroArchitecture: 'split_screen_showcase',
+        headerArchitecture: 'sticky_mega_search',
+        motionProfile: 'high_energy_playful',
+        adminCmsArchitecture: 'full_dynamic_live_cms',
+        phone: '01900000000',
+        delivery: 'ঢাকায় ২ ঘণ্টায় এক্সপ্রেস ডেলিভারি • সারাদেশে ক্যাশ অন ডেলিভারি',
+      },
+      organic: {
+        nameBn: 'খাঁটি অর্গানিক ফুড',
+        nameEn: 'Khati Organic',
+        tagline: 'প্রকৃতির শুদ্ধতায় সুস্থ জীবন • সুন্দরবনের মধু, গাওয়া ঘি ও অর্গানিক গ্রোসারি',
+        niche: 'organic',
+        themeArchitecture: 'luxury_ivory_light',
+        palette: 'emerald_luxury',
+        fontPairing: 'tiro_montserrat',
+        headingStyle: 'classic_underlined_badge',
+        uiVisualFinish: 'elevated_soft_depth',
+        heroArchitecture: 'minimal_headline_centered',
+        headerArchitecture: 'sticky_mega_search',
+        motionProfile: 'calm_luxury_fade',
+        adminCmsArchitecture: 'full_dynamic_live_cms',
+        phone: '01600000000',
+        delivery: 'হোম ডেলিভারি ৬০ টাকা • দ্রুততম সময়ে পৌঁছানোর গ্যারান্টি',
+      },
+      landing: {
+        nameBn: 'ম্যাজিক ক্লিয়ার শপ',
+        nameEn: 'Magic Clear Store',
+        tagline: 'আজকের স্পেশাল ধামাকা অফার • সীমিত সময়ের জন্য ৫০% বিশাল ছাড়!',
+        niche: 'single_product',
+        themeArchitecture: 'hybrid_dual',
+        palette: 'crimson_gold',
+        fontPairing: 'anek_poppins',
+        headingStyle: 'bold_gradient_shine',
+        uiVisualFinish: 'glossy_glassmorphism',
+        heroArchitecture: 'single_product_funnel',
+        headerArchitecture: 'landing_focused_nav',
+        motionProfile: 'balanced_cinematic',
+        adminCmsArchitecture: 'full_dynamic_live_cms',
+        phone: '01711111111',
+        delivery: 'সারাদেশে ক্যাশ অন ডেলিভারি একদম ফ্রি',
+      }
+    };
+
+    function applyPreset(key) {
+      document.querySelectorAll('.preset-card').forEach(c => c.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+
+      const p = presets[key];
+      if (!p) return;
+
+      document.getElementById('storeNameBn').value = p.nameBn;
+      document.getElementById('storeNameEn').value = p.nameEn;
+      document.getElementById('storeTagline').value = p.tagline;
+      document.getElementById('storeNiche').value = p.niche;
+      document.getElementById('themeArchitecture').value = p.themeArchitecture;
+      document.getElementById('colorPalette').value = p.palette;
+      document.getElementById('fontPairing').value = p.fontPairing;
+      document.getElementById('headingStyle').value = p.headingStyle;
+      document.getElementById('uiVisualFinish').value = p.uiVisualFinish;
+      document.getElementById('heroArchitecture').value = p.heroArchitecture;
+      document.getElementById('headerArchitecture').value = p.headerArchitecture;
+      document.getElementById('motionProfile').value = p.motionProfile;
+      document.getElementById('adminCmsArchitecture').value = p.adminCmsArchitecture;
+      document.getElementById('storePhone').value = p.phone;
+      document.getElementById('deliveryConfig').value = p.delivery;
+
+      generatePrompt();
+    }
+
+    function resetDefaults() {
+      applyPreset('shokherBazar');
+    }
+
+    function generatePrompt() {
+      const nameBn = document.getElementById('storeNameBn').value.trim() || 'শখের বাজার';
+      const nameEn = document.getElementById('storeNameEn').value.trim() || 'Shokher-Bazar';
+      const tagline = document.getElementById('storeTagline').value.trim() || 'আপনার পছন্দের সবকিছু এক ঠিকানায়';
+      const niche = document.getElementById('storeNiche').value;
+      const themeArch = document.getElementById('themeArchitecture').value;
+      const palette = document.getElementById('colorPalette').value;
+      const fontPairing = document.getElementById('fontPairing').value;
+      const headingStyle = document.getElementById('headingStyle').value;
+      const uiVisual = document.getElementById('uiVisualFinish').value;
+      const heroArch = document.getElementById('heroArchitecture').value;
+      const headerArch = document.getElementById('headerArchitecture').value;
+      const motionProf = document.getElementById('motionProfile').value;
+      const adminCms = document.getElementById('adminCmsArchitecture').value;
+      const phone = document.getElementById('storePhone').value.trim() || '01700000000';
+      const delivery = document.getElementById('deliveryConfig').value.trim();
+
+      const scrollReveal = document.getElementById('chkScrollReveal').checked;
+      const cardHover = document.getElementById('chkCardHover').checked;
+      const waFloat = document.getElementById('chkWaFloat').checked;
+      const waCta = document.getElementById('chkWaCta').checked;
+      const checkoutModal = document.getElementById('chkCheckoutModal').checked;
+      const confetti = document.getElementById('chkConfetti').checked;
+      const successModal = document.getElementById('chkSuccessModal').checked;
+      const digitalInvoice = document.getElementById('chkDigitalInvoice').checked;
+      const admin = document.getElementById('chkAdmin').checked;
+      const orderManage = document.getElementById('chkOrderManage').checked;
+      const logoManage = document.getElementById('chkLogoManage').checked;
+      const pagesCms = document.getElementById('chkPagesCms').checked;
+      const reactVite = document.getElementById('chkReactVite').checked;
+      const wideLayout = document.getElementById('chkWideLayout').checked;
+      const localStoragePersist = document.getElementById('chkLocalStorage').checked;
+
+      // Theme Architecture Description
+      let themeDesc = '';
+      if (themeArch === 'hybrid_dual') {
+        themeDesc = `* **থিম আর্কিটেকচার মোড (Hybrid Dual Light & Dark)**:
+  - সম্পূর্ণ ক্লাস-ভিত্তিক থিম সিস্টেম (\`ThemeContext.jsx\`)।
+  - হেডারে লাইট/ডার্ক মোড টগল সুইচ থাকবে যা তাৎক্ষণিকভাবে ব্রাউজারের রিফ্রেশেও ব্যবহারকারীর পছন্দ মনে রাখবে (LocalStorage Persistence)।
+  - লাইট মোডে ব্যাকগ্রাউন্ড সফট আইভরি/হোয়াইট (\`#f8fafc\`) এবং ডার্ক মোডে ডিপ অবসিডিয়ান স্ল্যাব (\`#090e17\` / \`#111827\`)। প্রতিটি কার্ড, হেডার, ফুটার ও ইনভয়েস উভয় মোডেই স্বয়ংক্রিয় নিখুঁত কনট্রাস্ট বজায় রাখবে।`;
+      } else if (themeArch === 'cyber_dark_neon') {
+        themeDesc = `* **থিম আর্কিটেকচার মোড (Ultra Modern Cyber Dark)**:
+  - ডিফল্ট ও প্রাইমারি মোড হবে ডিপ অবসিডিয়ান ডার্ক (\`#090e17\`) সাথে সূক্ষ্ম সাইবার বর্ডারস ও নিওন অ্যাকসেন্টস।
+  - টেক্সট অত্যন্ত শার্প ও হাই-কনট্রাস্ট ক্রিস্টাল হোয়াইট (\`#f3f4f6\`) এবং মিউটেড টেক্সট (\`#9ca3af\`)।`;
+      } else if (themeArch === 'luxury_ivory_light') {
+        themeDesc = `* **থিম আর্কিটেকচার মোড (Luxury Ivory & Pure White)**:
+  - প্রিমিয়াম সফট আইভরি (\`#fdfbf7\`) এবং পিওর হোয়াইট কার্ড সারফেস (\`#ffffff\`) সাথে শ্যাম্পেন গোল্ড অ্যাকসেন্টস।
+  - ডার্ক মোড অপশন হিসেবে বজায় থাকবে কিন্তু সাইটটির সিগনেচার হবে লাক্সারি সফট আইভরি আভা।`;
+      } else if (themeArch === 'emerald_royal') {
+        themeDesc = `* **থিম আর্কিটেকচার মোড (Royal Emerald & Slate)**:
+  - রাজকীয় ডিপ এমারাল্ড পাইন (\`#085b49\`) ও রিচ ডার্ক স্লেট ব্যাকগ্রাউন্ড সাথে প্রাচীন গোল্ডেন হাইলাইটস।`;
+      } else {
+        themeDesc = `* **থিম আর্কিটেকচার মোড (Midnight Obsidian & Crimson)**:
+  - গভীর মিডনাইট ব্ল্যাক (\`#0b0c10\`) সাথে ইনটেন্স ক্রিমসন রেড হাইলাইটস যা চোখের জন্য আরামদায়ক ও ড্রামাটিক।`;
+      }
+
+      // Color Palette Description
+      let paletteDesc = '';
+      if (palette === 'crimson_gold') {
+        paletteDesc = `* **কালার গ্রেডিং ও অ্যাকসেন্ট সিস্টেম**:
+  - প্রাইমারি অ্যাকশন কালার: **ভাইব্রেন্ট ক্রিমসন রেড (\`#e90707\`)** (অর্ডার বাটন, ডিসকাউন্ট ব্যাজ, আর্জেন্ট নোটিস)।
+  - সেকেন্ডারি হাইলাইট: **রয়্যাল অ্যাম্বার গোল্ড (\`#f59e0b\`)** (স্টার রেটিং, ভিআইপি অফার, ক্যাশব্যাক ব্যাজ)।
+  - ব্র্যান্ড অ্যাকসেন্ট: **ডিপ এমারাল্ড টিল (\`#085b49\`)** (হোয়াটসঅ্যাপ ও ট্রাস্টেড স্ট্যাম্প)।
+  - কার্ড ব্যাকগ্রাউন্ড: সফট ডার্ক স্লেট (\`#111827\`) ও লাইট মোডে পিওর হোয়াইট (\`#ffffff\`)।`;
+      } else if (palette === 'emerald_luxury') {
+        paletteDesc = `* **কালার গ্রেডিং ও অ্যাকসেন্ট সিস্টেম**:
+  - প্রাইমারি অ্যাকশন কালার: **ডিপ এমারাল্ড টিল (\`#085b49\`)**।
+  - সেকেন্ডারি হাইলাইট: **লাক্সারি গোল্ডেন ইয়েলো (\`#eab308\`)**।
+  - সারফেস ও কার্ডস: সফট আইভরি (\`#fdf5e4\`) ও রিচ হোয়াইট।`;
+      } else if (palette === 'royal_navy_orange') {
+        paletteDesc = `* **কালার গ্রেডিং ও অ্যাকসেন্ট সিস্টেম**:
+  - প্রাইমারি অ্যাকশন কালার: **রয়্যাল নেভি স্লেট (\`#1e2939\`)** সাথে **ভাইব্রেন্ট ইলেকট্রিক অরেঞ্জ (\`#ff5e00\`)**।
+  - অ্যাকসেন্ট: সাইয়ান হাইলাইটস ও ক্লিন গ্রে টোন।`;
+      } else if (palette === 'luxury_black_gold') {
+        paletteDesc = `* **কালার গ্রেডিং ও অ্যাকসেন্ট সিস্টেম**:
+  - প্রাইমারি অ্যাকশন কালার: **অবসিডিয়ান ব্ল্যাক (\`#090e17\` / \`#111827\`)** সাথে **মেটালিক শ্যাম্পেন গোল্ড (\`#d97706\` / \`#f59e0b\`)**।`;
+      } else if (palette === 'cyber_purple_cyan') {
+        paletteDesc = `* **কালার গ্রেডিং ও অ্যাকসেন্ট সিস্টেম**:
+  - প্রাইমারি অ্যাকশন কালার: **ইলেকট্রিক সাইবার পার্পল (\`#7c3aed\`)** সাথে **নিওন সায়ান ব্লু (\`#06b6d4\`)**।`;
+      } else {
+        paletteDesc = `* **কালার গ্রেডিং ও অ্যাকসেন্ট সিস্টেম**:
+  - প্রাইমারি অ্যাকশন কালার: **সফট রোজ গোল্ড (\`#f43f5e\`)** সাথে **প্যাস্টেল কোরাল (\`#fb923c\`)**।`;
+      }
+
+      // Font Pairing Description
+      let fontDesc = '';
+      if (fontPairing === 'anek_poppins') {
+        fontDesc = `* **টাইপোগ্রাফি ও ফন্ট পেয়ারিং ইঞ্জিন (Anek Bangla + Poppins)**:
+  - বাংলা টেক্সটের জন্য গুগল ফন্ট **Anek Bangla** (Google Fonts: weights 400, 500, 600, 700, 800) ব্যবহার করবে। এটি আধুনিক, বোল্ড, কার্ভি ও রিডেবল।
+  - ইংরেজি টেক্সট, ডিজিট ও কারেন্সি সিম্বল (৳) এর জন্য **Poppins** ফন্ট ব্যবহার করবে।
+  - সিএসএস ফন্ট-ফ্যামিলি রুল: \`font-family: 'Anek Bangla', 'Poppins', sans-serif;\``;
+      } else if (fontPairing === 'siliguri_inter') {
+        fontDesc = `* **টাইপোগ্রাফি ও ফন্ট পেয়ারিং ইঞ্জিন (Hind Siliguri + Inter)**:
+  - বাংলা টেক্সটের জন্য **Hind Siliguri** (ক্লিন ও টেকনিক্যাল পঠনযোগ্যতা)।
+  - ইংরেজি ও টেকনিক্যাল স্পেসিফিকেশনের জন্য **Inter**।`;
+      } else if (fontPairing === 'noto_playfair') {
+        fontDesc = `* **টাইপোগ্রাফি ও ফন্ট পেয়ারিং ইঞ্জিন (Noto Serif Bengali + Playfair Display)**:
+  - বাংলা হেডলাইনের জন্য **Noto Serif Bengali** (মার্জিত ও ট্র্যাডিশনাল লাক্সারি ফিল)।
+  - ইংরেজি ও সাবটাইটেলের জন্য **Playfair Display**।`;
+      } else if (fontPairing === 'kalpurush_roboto') {
+        fontDesc = `* **টাইপোগ্রাফি ও ফন্ট পেয়ারিং ইঞ্জিন (Kalpurush + Roboto)**:
+  - বাংলা টেক্সটের জন্য **Kalpurush** (মিনিমালিস্ট ও ট্র্যাডিশনাল বাংলা)।
+  - ইংরেজি ও ডিজিটের জন্য **Roboto**।`;
+      } else {
+        fontDesc = `* **টাইপোগ্রাফি ও ফন্ট পেয়ারিং ইঞ্জিন (Tiro Bangla + Montserrat)**:
+  - বাংলা টেক্সটের জন্য **Tiro Bangla** (এলিগ্যান্ট প্রকাশনা ও অর্গানিক স্টাইল)।
+  - ইংরেজি ও সংখ্যার জন্য **Montserrat**।`;
+      }
+
+      // Heading Style Description
+      let headingDesc = '';
+      if (headingStyle === 'bold_gradient_shine') {
+        headingDesc = `* **হেডিং ও টাইপোগ্রাফি ট্রিটমেন্ট (Bold Gradient Shine)**:
+  - প্রধান হেডলাইনগুলো হবে এক্সট্রা বোল্ড (Font Weight 800) এবং প্রতিটি সেকশনের শিরোনামের মূল কীওয়ার্ড বা অফার অংশে ডায়নামিক টেক্সট-গ্র্যাডিয়েন্ট শাইন (\`bg-gradient-to-r from-red-500 via-amber-400 to-red-500 bg-clip-text text-transparent\`) থাকবে।
+  - পণ্যের মূল্য বড় ফন্টে ও লাল/গোল্ডেন রঙে ফুটে উঠবে।`;
+      } else if (headingStyle === 'sleek_clean_modern') {
+        headingDesc = `* **হেডিং ও টাইপোগ্রাফি ট্রিটমেন্ট (Sleek Clean Modern)**:
+  - সেমি-বোল্ড থেকে বোল্ড (Font Weight 600-700), সুষম লাইন-হাইট ও ওয়াইড লেটার স্পেসিং (tracking-wide) থাকবে।`;
+      } else if (headingStyle === 'classic_underlined_badge') {
+        headingDesc = `* **হেডিং ও টাইপোগ্রাফি ট্রিটমেন্ট (Classic Underlined with Badge)**:
+  - হেডলাইনের নিচে একটি মার্জিত ২px অ্যাকসেন্ট আন্ডারলাইন বার এবং পাশে রাউন্ডেড কালেকশন ব্যাজ প্রদর্শিত হবে।`;
+      } else {
+        headingDesc = `* **হেডিং ও টাইপোগ্রাফি ট্রিটমেন্ট (Luxury Serif Minimal)**:
+  - সেন্ট্রাল অ্যালাইনমেন্ট, সাব-হেডিংয়ে সোনালী ট্র্যাকিং এবং ডেকোরেটিভ ডিভাইডার যুক্ত থাকবে।`;
+      }
+
+      // UI Surface Finish Description
+      let surfaceDesc = '';
+      if (uiVisual === 'glossy_glassmorphism') {
+        surfaceDesc = `* **ইউআই সারফেস ফিনিশ ও গ্লাস মরফিজম (Glossy Glassmorphism & Light Sweep)**:
+  - কার্ড ও কন্টেইনারে ফ্রস্টেড গ্লাস মরফিজম থাকবে (\`backdrop-filter: blur(14px); background: rgba(17, 24, 39, 0.75);\`)।
+  - প্রোডাক্ট কার্ড ও হিরো ব্যানারগুলোতে মাউস হোভার করলে কোনাকুনি একটি **গ্লসি লাইট শিমার আলো (Diagonal Gloss Light Sweep)** দ্রুত বয়ে যাবে (\`@keyframes glossSweep\`) যা পণ্যের ছবিতে প্রিমিয়াম গ্লাস রিফ্লেকশন তৈরি করে।
+  - চারপাশের বর্ডারে থাকবে ১ পিক্সেল সাবটল আলো বর্ডার (\`border: 1px solid rgba(255, 255, 255, 0.08);\`)।`;
+      } else if (uiVisual === 'elevated_soft_depth') {
+        surfaceDesc = `* **ইউআই সারফেস ফিনিশ (Elevated Soft 3D Depth)**:
+  - সফট মাল্টি-লেয়ার বক্স শ্যাডো (\`box-shadow: 0 10px 30px rgba(0,0,0,0.12), 0 1px 3px rgba(0,0,0,0.08);\`) এবং হোভারে কার্ডটি মসৃণভাবে উপরে উঠে আসবে (-translate-y-2)।`;
+      } else if (uiVisual === 'minimal_clean_flat') {
+        surfaceDesc = `* **ইউআই সারফেস ফিনিশ (Crisp 16px Rounded Flat Minimalism)**:
+  - পরিষ্কার ১৬ পিক্সেল রাউন্ডেড কোণা, ১ পিক্সেল স্লেট বর্ডার, কোনো অতিরিক্ত গ্লো ছাড়াই চোখ জুড়ানো পরিচ্ছন্ন কার্ড গ্রিড।`;
+      } else {
+        surfaceDesc = `* **ইউআই সারফেস ফিনিশ (Cyber Dark Neon Glow)**:
+  - ডার্ক স্লেট কার্ডের চারপাশে নিওন সায়ান ও পার্পল আউটলাইন ইলুমিনেশন এবং হাই-কনট্রাস্ট বর্ডার।`;
+      }
+
+      // Hero Architecture Description
+      let heroDesc = '';
+      if (heroArch === 'cinematic_slider_grid') {
+        heroDesc = `* **হিরো সেকশন ও ল্যান্ডিং প্রেজেন্টেশন (Cinematic Slider + Split Promo Grid)**:
+  - হোমপেজের শীর্ষে থাকবে ফুল-উইডথ সিনেমাটিক ব্যানার স্লাইডার (Swiper.js — অটো-প্লে, স্মুথ ডটস ও নেক্সট/প্রিভিয়াস অ্যারো)।
+  - স্লাইডারের পাশে বা নিচে থাকবে ২-কলাম আকর্ষণীয় প্রমোশনাল অফার ব্যানার গ্রিড (স্পেশাল ক্যাটাগরি, সীমিত সময়ের ছাড়)।`;
+      } else if (heroArch === 'single_product_funnel') {
+        heroDesc = `* **হিরো সেকশন ও ল্যান্ডিং প্রেজেন্টেশন (Single Product High-Conversion Sales Funnel)**:
+  - একক পণ্যের হাই-কনভার্সন ল্যান্ডিং পেজ স্টাইল:
+  - বাম পাশে বড় পণ্যের ইমেজ গ্যালারি (জুমিং ও থাম্বনেইল সুইচ)।
+  - ডান পাশে আকর্ষণীয় মূল্য, ছাড়ের কাউন্টডাউন টাইমার, বুলেট পয়েন্টে পণ্যের বিশেষ গুণাবলী, সাইজ/কালার সিলেক্টর এবং "এখনই অর্ডার করুন" ওয়ান-ক্লিক চেকআউট ফর্ম।`;
+      } else if (heroArch === 'minimal_headline_centered') {
+        heroDesc = `* **হিরো সেকশন ও ল্যান্ডিং প্রেজেন্টেশন (Minimalist Central Headline)**:
+  - সেন্ট্রাল বোল্ড হেডলাইন, ব্যাকগ্রাউন্ডে ভিডিও ব্যানার বা ইমেজ আভা, এবং নিচে ৩টি ভরসাযোগ্য ট্রাস্ট ব্যাজ (ক্যাশ অন ডেলিভারি, দ্রুত শিপিং, ১০০% গ্যারান্টি)।`;
+      } else {
+        heroDesc = `* **হিরো সেকশন ও ল্যান্ডিং প্রেজেন্টেশন (Split Screen Showcase)**:
+  - স্প্লিট স্ক্রিন লেআউট: বাঁয়ে ডায়নামিক টেক্সট ও ডিসকাউন্ট ভাউচার কোড, ডানে ফ্লোটিং ৩ডি কার্ডস।`;
+      }
+
+      // Header Architecture Description
+      let headerDesc = '';
+      if (headerArch === 'sticky_mega_search') {
+        headerDesc = `* **হেডার ও ন্যাভিগেশন আর্কিটেকচার (Sticky Fluent Header with Live Search)**:
+  - স্ক্রল করার সময় হেডার উপরে স্টিকি (Sticky Top) হয়ে থাকবে এবং হালকা ব্লার ড্রপশ্যাডো ফেলবে।
+  - হেডারে থাকবে: ব্র্যান্ড লোগো, লাইভ সার্চ বার (পণ্যের নাম দিয়ে লাইভ ফিল্টার), ক্যাটাগরি ড্রপডাউন মেনু, লাইট/ডার্ক মোড সুইচ, উইশলিস্ট কাউন্টার এবং শপিং কার্ট স্লাইড-ড্রয়ার টগল।`;
+      } else if (headerArch === 'centered_brand_minimal') {
+        headerDesc = `* **হেডার ও ন্যাভিগেশন আর্কিটেকচার (Centered Brand Minimal)**:
+  - কেন্দ্রে বড় ব্র্যান্ড লোগো, নিচে হরিজন্টাল ক্যাটাগরি পিলস স্ট্রিপ এবং ডান পাশে ইউজার অ্যাকশনস।`;
+      } else {
+        headerDesc = `* **হেডার ও ন্যাভিগেশন আর্কিটেকচার (Landing Page Focused Nav)**:
+  - ল্যান্ডিং পেজ অপ্টিমাইজড: সরাসরি ফোন কল বাটন + "অর্ডার করুন" দ্রুত বাটন + ফ্লোটিং কার্ট ট্রিগার।`;
+      }
+
+      // Admin CMS Architecture Description
+      let adminCmsDesc = '';
+      if (adminCms === 'full_dynamic_live_cms') {
+        adminCmsDesc = `* **সুপার অ্যাডমিন লাইভ কাস্টমাইজেবিলিটি (Live Editable in Super Admin Panel)**:
+  - সাইটের কোনো কালার কোড, ফন্ট স্টাইল, হেডার নোটিস, ব্যানার, ফুটার কন্টাক্ট, পলিসি টেক্সট বা ডেলিভারি চার্জ কোনোভাবেই কোডের ভেতর হার্ডকোড (Hardcoded) থাকবে না!
+  - একজন অ্যাডমিন কোড না জেনেও ব্রাউজার থেকেই \`/admin/settings\` ও অন্যান্য মডিউলে ঢুকে:
+    ১. দোকানের নাম, ট্যাগলাইন, ফোন নম্বর ও কাস্টমার কেয়ার লাইভ পরিবর্তন করতে পারবেন।
+    ২. ডেলিভারি চার্জ (ঢাকার ভেতরে/বাইরে) ও ফ্রি ডেলিভারির মিনিমাম কার্ট মূল্য পরিবর্তন করতে পারবেন।
+    ৩. লোগো ও ব্রাউজার ট্যাব Favicon লাইভ আপলোড ও প্রিভিউ দেখতে পারবেন।
+    ৪. হিরো ব্যানার ও মিড-প্রোমো ব্যানার লাইভ আপলোড ও লিংক করতে পারবেন।
+    ৫. সমস্ত পেজের কন্টেন্ট (আমাদের সম্পর্কে, টার্মস, রিটার্ন পলিসি) লাইভ টেক্সট এডিটরের মাধ্যমে পরিবর্তন করতে পারবেন।
+    ৬. সমস্ত পরিবর্তন স্বয়ংক্রিয়ভাবে ব্রাউজারের \`localStorage\` ও রিঅ্যাক্ট স্টেট সিঙ্কে তাৎক্ষণিকভাবে স্টোরফ্রন্টে রিফ্লেক্ট হবে!`;
+      } else {
+        adminCmsDesc = `* **সুপার অ্যাডমিন কাস্টমাইজেবিলিটি**:
+  - স্ট্যান্ডার্ড ই-কমার্স ম্যানেজমেন্ট: পণ্য যোগ, স্টক ও মূল্য এডিট, ব্যানার পরিবর্তন ও অর্ডার প্রসেসিং।`;
+      }
+
+      // Master Prompt Assembly
+      const prompt = `# 🛍️ ULTIMATE MASTER SPECIFICATION: HIGH-END BANGLA E-COMMERCE & LANDING PLATFORM
+# Project: ${nameEn} (${nameBn}) — Senior Full-Stack & UI/UX Blueprint
+# Architecture Level: Enterprise Senior Full-Stack Web & Mobile App Developer
+
+তুমি বিশ্বের সেরা একজন সিনিয়র ফুল-স্ট্যাক ওয়েব ও মোবাইল অ্যাপ আর্কিটেক্ট (Senior Full-Stack E-Commerce & UI/UX Architect)। তোমাকে একটি বিশ্বমানের, প্রিমিয়াম, দৃষ্টিনন্দন এবং কনভার্সন-অপ্টিমাইজড ই-কমার্স ও ল্যান্ডিং প্ল্যাটফর্ম তৈরি করতে হবে যার নাম **"${nameBn}" (${nameEn})**।
+
+---
+
+## ১. স্টোর আইডেন্টিটি ও বিজনেস প্রোফাইল (Store Identity & Profile)
+* **স্টোরের নাম (বাংলা)**: ${nameBn}
+* **Store Name (English)**: ${nameEn}
+* **ব্র্যান্ড ট্যাগলাইন**: "${tagline}"
+* **বিজনেস নিশ / ক্যাটাগরি**: ${niche.toUpperCase()}
+* **কাস্টমার কেয়ার ও অফিশিয়াল হোয়াটসঅ্যাপ**: ${phone}
+* **ডেলিভারি চার্জ ও শিপিং পলিসি**: ${delivery}
+
+---
+
+## ২. থিম আর্কিটেকচার ও কালার গ্রেডিং সিস্টেম (Theme Architecture & Color Grading)
+${themeDesc}
+
+${paletteDesc}
+
+${wideLayout ? `* **লেআউট ও কন্টেইনার আর্কিটেকচার (Ultra Wide Responsive Canvas)**:
+  - সাইট কোনোভাবেই স্ক্রিনের দুই পাশে অযথা অতিরিক্ত ন্যারো বা সংকুচিত হবে না। কন্টেইনার হবে **৯৫% প্রশস্ত (width: 95%; max-width: 1760px;)** যাতে বড় মনিটর থেকে ল্যাপটপ পর্যন্ত পুরো ডিসপ্লে জুড়ে পণ্যগুলো প্রিমিয়ামভাবে ফুটে ওঠে।
+  - মোবাইল ডিভাইসে (৩৬০ পিক্সেল) কোনো হরিজন্টাল ওভারফ্লো (Horizontal Scrollbar) থাকবে না।` : ''}
+
+---
+
+## ৩. টাইপোগ্রাফি, ফন্ট পেয়ারিং ও হেডিং সিস্টেম (Typography & Heading System)
+${fontDesc}
+
+${headingDesc}
+
+* **টাইপোগ্রাফিক হায়ারার্কি ও কনট্রাস্ট নীতি**:
+  - পণ্যের নাম, দাম (লাল/সোনালি বড় ফন্ট), আকর্ষণীয় ছাড়ের ব্যাজ এবং "অর্ডার করুন" কল-টু-অ্যাকশন বাটনে মানুষের চোখ সবার আগে যাওয়ার মতো শার্প ভিজ্যুয়াল ব্যালান্স নিশ্চিত করতে হবে।
+
+---
+
+## ৪. ইউআই সারফেস ফিনিশ, গ্লসি শিমার ও ল্যান্ডিং লেআউট (Surface, Glassmorphism & Hero Architecture)
+${surfaceDesc}
+
+${heroDesc}
+
+${headerDesc}
+
+---
+
+## ৫. মোশন সিস্টেম, মাইক্রো-ইন্টারঅ্যাকশন ও হোয়াটসঅ্যাপ অ্যানিমেশন (Motion & Micro FX)
+${scrollReveal ? `* **স্ক্রল-রিভিল অ্যানিমেশন (IntersectionObserver Motion)**:
+  - হোমপেজ ও ল্যান্ডিং পেজের প্রতিটি সেকশন (হিরো স্লাইডার, ট্রাস্ট স্ট্রিপ, ক্যাটাগরি, প্রোডাক্ট গ্রিড, ফুটার) ব্যবহারকারী নিচে স্ক্রল করার সাথে সাথে মসৃণভাবে নিচ থেকে ভেসে উঠবে (translateY(28px) ➔ translateY(0), opacity: 0 ➔ 1)।
+  - ইতোমধ্যে ভিউপোর্টে থাকা উপাদান কোনো ফ্লিকার বা লোডিং ল্যাগ ছাড়াই সাথে সাথে দৃশ্যমান হবে।` : ''}
+${cardHover ? `* **ইউনিক প্রোডাক্ট কার্ড হোভার অ্যানিমেশন**:
+  - কোনো কার্ডে মাউস রাখলে কোনোভাবেই অপাসিটি কমে ফ্যাকাশে হবে না!
+  - বরং কার্ডটি মসৃণভাবে উপরে উঠে আসবে (-translate-y-2), নিচে উজ্জ্বল অ্যাকসেন্ট শ্যাডো গ্লো পড়বে, ছবির ওপর দিয়ে কোনাকুনি একটি **গ্লসি লাইট শিমার আলো (Diagonal Gloss Light Sweep)** বয়ে যাবে, ডিসকাউন্ট ব্যাজ ও "অর্ডার করুন" বাটন উজ্জ্বল গ্র্যাডিয়েন্টে রূপ নিবে, এবং কার্ডের নিচে একটি এক্সপ্যান্ডিং কালার বার স্লাইড করবে।` : ''}
+${waFloat ? `* **৩ স্তরের এমারাল্ড আভা ফ্লোটিং হোয়াটসঅ্যাপ বাটন (Radiant Floating WhatsApp)**:
+  - স্ক্রিনের নিচের ডান কোনায় ৩ডি গ্লসি হোয়াটসঅ্যাপ লোগো ভাসমান থাকবে।
+  - লোগোর গা থেকে অবিরাম ৩ স্তরের স্ট্যাগার্ড এমারাল্ড-গ্রিন রিপল ওয়েভ (@keyframes waRippleOut) চারদিকে ছড়িয়ে পড়বে এবং শ্বাস-প্রশ্বাসের মতো হালকা সবুজ আলোর আভা (@keyframes waHaloPulse) ভাসবে।
+  - ডেস্কটপে স্ক্রল-টু-টপ লাল তীর চিহ্নের উপরে এবং ডান কিনারা থেকে পর্যাপ্ত মার্জিন নিয়ে অবস্থান করবে যাতে স্ক্রিনের বাইরে কেটে না যায়। মাউস নিলে "সরাসরি চ্যাট করুন" টুলটিপ ভেসে উঠবে।` : ''}
+${waCta ? `* **প্রোডাক্ট পেজ ও কন্টাক্ট পেজে ডিরেক্ট হোয়াটসঅ্যাপ অ্যাকশন বাটন**:
+  - প্রোডাক্ট ডিটেইলসে "হোয়াটসঅ্যাপে অর্ডার করুন" বাটনে কোনো অহেতুক ফোন নম্বর লিখে জায়গা নষ্ট না করে সরাসরি প্রফেশনাল ৩ডি হোয়াটসঅ্যাপ লোগো, সফট হোয়াইট রিং এবং ডায়াগোনাল গ্লাস-শাইন অ্যানিমেশন থাকবে যা কাস্টমারকে এক ক্লিকে সরাসরি পণ্যের নামসহ হোয়াটসঅ্যাপ চ্যাটে নিয়ে যাবে।` : ''}
+
+---
+
+## ৬. চেকআউট সাইকোলজি, সেলিব্রেশন ও ডিজিটাল ক্যাশ মেমো (Checkout & Invoicing)
+${checkoutModal ? `* **মাল্টি-স্টেজ চেকআউট প্রসেসিং মোডাল (Order Processing Overlay)**:
+  - চেকআউটে "অর্ডার কনফার্ম করুন" বাটনে চাপ দিলে ডিরেক্ট ঠাস করে পেজ জাম্প করবে না!
+  - সামনে একটি মসৃণ প্রসেসিং মোডাল আসবে যা প্রগ্রেস বার ও স্পিনারের মাধ্যমে ৩টি ধাপে অর্ডার নিশ্চিতকরণ দেখাবে:
+    ১. 📦 পণ্যের স্টক ও কার্ট তথ্য যাচাইকরণ...
+    ২. 🧾 ডিজিটাল ক্যাশ মেমো ও সিকিউর ইনভয়েস প্রস্তুতকরণ...
+    ৩. 🔒 অর্ডার কনফার্মেশন চূড়ান্তকরণ... (মোট সময় ~১.৩ সেকেন্ড)` : ''}
+${confetti ? `* **ফুলস্ক্রিন রঙিন কনফেটি সেলিব্রেশন ও অডিও কাইম**:
+  - অর্ডার সফল হওয়ার সাথে সাথে কাস্টমারের চোখের সামনে পুরো স্ক্রিনে রঙিন পেপার কনফেটি বাস্ট (Canvas Confetti) ছড়িয়ে পড়বে এবং Web Audio API এর মাধ্যমে মিষ্টি দুই-টোন সেলিব্রেশন কাইম বেজে উঠবে।` : ''}
+${successModal ? `* **সামনে ভেসে ওঠা অর্ডার সাকসেস সেলিব্রেশন কার্ড (Order Success Modal Card)**:
+  - পেজের সামনে একটি আকর্ষণীয় সেলিব্রেশন কার্ড আসবে যাতে থাকবে:
+    - এমারাল্ড অ্যানিমেটেড পালসিং টিকচিহ্ন।
+    - "অভিনন্দন, [কাস্টমারের নাম]! আপনার অর্ডারটি সফলভাবে সম্পন্ন হয়েছে 🎉"।
+    - অর্ডার নম্বর (#SB-...) এক ক্লিকে "কপি করুন" বাটনসহ।
+    - মোট টাকার পরিমাণ ও ক্যাশ অন ডেলিভারি ব্যাজ।
+    - **৪-ধাপ লাইভ অর্ডার ট্র্যাকিং সিস্টেম টাইমলাইন** (১. অর্ডার গৃহীত ✔ ➔ ২. প্যাকিং ➔ ৩. কুরিয়ার ➔ ৪. ডেলিভারি)।
+    - "ডিজিটাল ক্যাশ মেমো দেখুন" প্রাইমারি অ্যাকশন বাটন এবং "অর্ডার ট্র্যাক করুন" বাটন।` : ''}
+${digitalInvoice ? `* **এক্সিকিউটিভ ডিজিটাল ক্যাশ মেমো / ইনভয়েস (DigitalInvoice.jsx)**:
+  - প্রতিটি অর্ডারের জন্য স্বয়ংক্রিয়ভাবে প্রিন্ট ও PDF সেভ করার উপযোগী A4 ফরম্যাটের আকর্ষণীয় ডিজিটাল ক্যাশ মেমো তৈরি হবে।
+  - মেমোতে দোকানের আসল ব্র্যান্ড লোগো, ইনভয়েস নম্বর (#INV-...), অর্ডারের তারিখ, গ্রাহকের ঠিকানা ও মোবাইল, আইটেমাইজড টেবিল, সাবটোটাল, ডেলিভারি চার্জ এবং কিউআর/বারকোড প্লেসহোল্ডার অন্তর্ভুক্ত থাকবে।` : ''}
+
+---
+
+## ৭. সুপার অ্যাডমিন ডাইনামিক লাইভ CMS ও ১১টি মডিউল (Super Admin Live CMS)
+${adminCmsDesc}
+
+${admin ? `* **১১টি পূর্ণাঙ্গ অ্যাডমিন মডিউলের বিস্তারিত আর্কিটেকচার (/admin রাউট)**:
+  ১. **ড্যাশবোর্ড**: মোট রেভিনিউ, আজকের অর্ডার, বিক্রিত পণ্য, পেইন্ডিং ডেলিভারি ও লো-স্টক অ্যালার্ট কাউন্টার।
+  ২. **অর্ডার ম্যানেজার (${orderManage ? 'অর্ডারের ডেলিভারি ঠিকানা ব্রাউজারেই লাইভ এডিট, স্ট্যাটাস ড্রপডাউন (পেন্ডিং, কনফার্মড, প্রসেসিং, ডেলিভার্ড), এবং কাস্টমার বাতিল করলে কারণ সেভ করার সুবিধা' : 'সম্পূর্ণ অর্ডার ট্র্যাকিং'})**:
+  ৩. **পণ্য ম্যানেজার**: নতুন প্রোডাক্ট যোগ, একাধিক ছবি আপলোড, ক্যাটাগরি অ্যাসাইন, সাইজ ও কালার ভ্যারিয়েন্ট, স্টক ও ডিসকাউন্ট এডিটর।
+  ৪. **ক্যাটাগরি ম্যানেজার**: ক্যাটাগরি থাম্বনেইল, ব্যানার ও নতুন ক্যাটাগরি তৈরি ও সাজানো।
+  ৫. **ব্যানার ও পোস্টার CMS**: হোমপেজ হিরো স্লাইডার ও মিড-প্রোমো ব্যানার লাইভ চেঞ্জ।
+  ৬. **কুপন ম্যানেজার**: ডিসকাউন্ট কোড তৈরি (ফিক্সড টাকা বা শতকরা ছাড় ও মিনিমাম কার্ট লিমিট)।
+  ৭. **পেজ ও পলিসি CMS (${pagesCms ? 'আমাদের সম্পর্কে, কন্টাক্ট, রিটার্ন ও ডেলিভারি পলিসি লাইভ টেক্সট এডিটর ও নতুন কাস্টম পেজ তৈরি' : 'পলিসি পেজ এডিটর'})**:
+  ৮. **এফএকিউ (FAQ) ম্যানেজার**: সাধারণ জিজ্ঞাসা যোগ, উত্তর এডিট ও অর্ডারিং।
+  9. **লোগো ও ব্র্যান্ডিং ম্যানেজার (${logoManage ? 'হেডার লোগো, ফুটার লোগো ও ব্রাউজার ট্যাব Favicon লাইভ আপলোড ও প্রিভিউ' : 'লোগো আপলোড'})**:
+  ১০. **স্টোর সেটিংস**: দোকানের নাম, ফোন, ইমেইল, ঠিকানা, ডেলিভারি চার্জ (ঢাকার ভেতরে/বাইরে), এবং পেমেন্ট মেথড টগল।
+  ১১. **মেসেজ ও রিভিউ ইনবক্স**: কাস্টমারের পাঠানো কন্টাক্ট মেসেজ ও প্রোডাক্ট রিভিউ মডারেশন।` : ''}
+
+---
+
+## ৮. টেকনিক্যাল স্ট্যাক ও ডেভেলপমেন্ট স্ট্যান্ডার্ডস (Tech Stack & Production Standards)
+${reactVite ? `* **ফ্রেমওয়ার্ক ও টুলিং**: React 19 + Vite 6 + Tailwind CSS v4 + React Router DOM v7 + Lucide React Icons + Swiper.js` : ''}
+${localStoragePersist ? `* **স্টেট ও ডেটা পারসিস্টেন্স**: React Context API (\`StoreContext\`, \`CartContext\`, \`AuthContext\`, \`ThemeContext\`, \`WishlistContext\`) এবং ব্রাউজার LocalStorage স্কিমা (\`sb-v4-*\`) যাতে কোনো আলাদা ব্যাকএন্ড ডেটাবেস ছাড়াও ব্রাউজার রিফ্রেশে পণ্য, ব্যানার, সেটিংস ও অর্ডার নিখুঁতভাবে সংরক্ষিত থাকে।` : ''}
+* **লোগো ব্র্যান্ডিং আর্কিটেকচার**: হার্ডকোডেড ইমেজ ট্যাগ নয়, \`<BrandLogo variant="icon|full" surface="auto|light|dark" />\` কম্পোনেন্ট ব্যবহার করতে হবে যাতে ডার্ক/লাইট মোডে এবং হেডার/ফুটারে স্বয়ংক্রিয় নিখুঁত সাইজ ও কনট্রাস্ট থাকে।
+* **জিরো এরর কমিটমেন্ট**: প্রজেক্টে কোনো কনসোল এরর, ব্রোকেন ইমেজ লিঙ্ক বা মিসিং ভ্যারিয়েবল থাকবে না। \`npm run build\` শতভাগ এররলেসভাবে পাস করতে হবে।
+
+উপরের সমস্ত সিনিয়র আর্কিটেকচারাল রিকোয়ারমেন্টস, থিম সিস্টেম, ফন্ট পেয়ারিং, গ্লসি সারফেস ফিনিশ, ল্যান্ডিং স্ট্রাকচার ও সুপার অ্যাডমিন কন্ট্রোল নীতি মেনে প্রজেক্টের সমস্ত ফাইল তৈরি ও কনফিগার করে দাও।`;
+
+      document.getElementById('promptOutput').value = prompt;
+
+      // Localized Bengali word and char count
+      const words = prompt.trim().split(/\s+/).length;
+      const chars = prompt.length;
+      document.getElementById('wordCount').innerText = `${words.toLocaleString('bn-BD')} শব্দ`;
+      document.getElementById('charCount').innerText = `${chars.toLocaleString('bn-BD')} অক্ষর`;
+    }
+
+    function copyMasterPrompt() {
+      const textarea = document.getElementById('promptOutput');
+      textarea.select();
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        showToast('✅ মাস্টার প্রমট সফলভাবে ক্লিপবোর্ডে কপি হয়েছে!');
+      }).catch(() => {
+        document.execCommand('copy');
+        showToast('✅ মাস্টার প্রমট কপি হয়েছে!');
+      });
+    }
+
+    document.getElementById('quickCopyBtn').addEventListener('click', copyMasterPrompt);
+
+    function downloadPromptFile() {
+      const text = document.getElementById('promptOutput').value;
+      const name = document.getElementById('storeNameEn').value.trim() || 'Store';
+      const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${name}-Senior-Master-Prompt.md`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📥 মাস্টার প্রমট ফাইলটি ডাউনলোড হয়েছে!');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Initial generation on load
+    window.addEventListener('DOMContentLoaded', () => {
+      generatePrompt();
+    });
+  </script>
+</body>
+</html>
