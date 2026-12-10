@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Truck, ShieldCheck, CheckCircle2, Tag, Lock, Loader2 } from 'lucide-react';
+import { Truck, ShieldCheck, CheckCircle2, Tag, Lock, Loader2, Copy, Check } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useStore } from '../context/StoreContext';
 import { useAuth } from '../context/AuthContext';
@@ -20,6 +20,8 @@ export default function Checkout() {
     notes: '',
     shippingArea: 'insideDhaka',
     paymentMethod: 'cod',
+    paymentSenderNumber: '',
+    transactionId: '',
   });
 
   const [couponInput, setCouponInput] = useState('');
@@ -27,6 +29,7 @@ export default function Checkout() {
   const [error, setError] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [processingStep, setProcessingStep] = useState(1);
+  const [copiedMethod, setCopiedMethod] = useState('');
 
   if (items.length === 0) {
     return (
@@ -100,6 +103,8 @@ export default function Checkout() {
         shippingArea: formData.shippingArea,
         shippingCharge,
         paymentMethod: formData.paymentMethod || 'cod',
+        paymentSenderNumber: formData.paymentSenderNumber.trim(),
+        transactionId: formData.transactionId.trim(),
         items,
         subtotal,
         discount,
@@ -281,7 +286,7 @@ export default function Checkout() {
                   className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition ${
                     formData.paymentMethod === 'cod'
                       ? 'border-[#e90707] bg-red-50/30'
-                      : 'border-gray-200'
+                      : 'border-gray-200 hover:border-gray-300'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -303,71 +308,134 @@ export default function Checkout() {
                 </label>
               )}
 
-              {settings.paymentMethods?.bkashEnabled && (
-                <label
-                  className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition ${
-                    formData.paymentMethod === 'bkash'
-                      ? 'border-[#e90707] bg-red-50/30'
-                      : 'border-gray-200'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <input
-                      type="radio"
-                      name="paymentMethod"
-                      checked={formData.paymentMethod === 'bkash'}
-                      onChange={() => setFormData({ ...formData, paymentMethod: 'bkash' })}
-                      className="accent-[#e90707]"
-                    />
-                    <div>
-                      <p className="text-sm font-bold text-gray-900">bKash পেমেন্ট</p>
-                      <p className="text-xs text-gray-600">
-                        বিকাশ নম্বর: {settings.paymentMethods.bkashNumber || settings.phone}
-                      </p>
-                    </div>
-                  </div>
-                </label>
-              )}
+              {[
+                {
+                  id: 'bkash',
+                  enabled: settings.paymentMethods?.bkashEnabled,
+                  name: 'বিকাশ (bKash) — Send Money',
+                  number: settings.paymentMethods?.bkashNumber || '01772570807',
+                  badgeClass: 'bg-pink-100 text-pink-700',
+                },
+                {
+                  id: 'nagad',
+                  enabled: settings.paymentMethods?.nagadEnabled,
+                  name: 'নগদ (Nagad) — Send Money',
+                  number: settings.paymentMethods?.nagadNumber || '01772570807',
+                  badgeClass: 'bg-orange-100 text-orange-700',
+                },
+                {
+                  id: 'rocket',
+                  enabled: settings.paymentMethods?.rocketEnabled,
+                  name: 'রকেট (Rocket) — Send Money',
+                  number: settings.paymentMethods?.rocketNumber || '01772570807',
+                  badgeClass: 'bg-purple-100 text-purple-700',
+                },
+              ]
+                .filter((m) => m.enabled)
+                .map((m) => {
+                  const isSelected = formData.paymentMethod === m.id;
+                  return (
+                    <div
+                      key={m.id}
+                      className={`rounded-xl border-2 transition overflow-hidden ${
+                        isSelected
+                          ? 'border-[#e90707] bg-red-50/20'
+                          : 'border-gray-200 hover:border-gray-300'
+                      }`}
+                    >
+                      <label className="flex items-center justify-between p-4 cursor-pointer">
+                        <div className="flex items-center gap-3">
+                          <input
+                            type="radio"
+                            name="paymentMethod"
+                            checked={isSelected}
+                            onChange={() => setFormData({ ...formData, paymentMethod: m.id })}
+                            className="accent-[#e90707]"
+                          />
+                          <div>
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <p className="text-sm font-bold text-gray-900">{m.name}</p>
+                              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${m.badgeClass}`}>
+                                Send Money
+                              </span>
+                            </div>
+                            <p className="text-xs text-gray-600 mt-0.5">
+                              পার্সোনাল নম্বর: <span className="font-bold text-gray-900">{m.number}</span>
+                            </p>
+                          </div>
+                        </div>
+                        {isSelected && <CheckCircle2 size={20} className="text-[#e90707] shrink-0" />}
+                      </label>
 
-              {settings.paymentMethods?.nagadEnabled && (
-                <label
-                  className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition ${
-                    formData.paymentMethod === 'nagad'
-                      ? 'border-[#e90707] bg-red-50/30'
-                      : 'border-gray-200'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <input
-                      type="radio"
-                      name="paymentMethod"
-                      checked={formData.paymentMethod === 'nagad'}
-                      onChange={() => setFormData({ ...formData, paymentMethod: 'nagad' })}
-                      className="accent-[#e90707]"
-                    />
-                    <div>
-                      <p className="text-sm font-bold text-gray-900">নগদ (Nagad) পেমেন্ট</p>
-                      <p className="text-xs text-gray-600">
-                        নগদ নম্বর: {settings.paymentMethods.nagadNumber || settings.phone}
-                      </p>
-                    </div>
-                  </div>
-                </label>
-              )}
+                      {isSelected && (
+                        <div className="px-4 pb-4 pt-2 border-t border-red-100 bg-white/80 space-y-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg bg-amber-50 border border-amber-200">
+                            <div className="text-xs text-gray-800 space-y-0.5 bn">
+                              <p>
+                                ১. উপরের নম্বরে <strong className="text-[#e90707]">৳{total.toLocaleString('en-US')}</strong>{' '}
+                                <strong>Send Money</strong> করুন:
+                              </p>
+                              <p className="font-mono font-bold text-sm text-gray-900">{m.number}</p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                navigator.clipboard?.writeText(m.number);
+                                setCopiedMethod(m.id);
+                                setTimeout(() => setCopiedMethod(''), 2000);
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-xs font-bold text-gray-800 hover:bg-amber-100 transition cursor-pointer"
+                            >
+                              {copiedMethod === m.id ? (
+                                <>
+                                  <Check size={14} className="text-green-600" /> কপি হয়েছে
+                                </>
+                              ) : (
+                                <>
+                                  <Copy size={14} /> নম্বর কপি করুন
+                                </>
+                              )}
+                            </button>
+                          </div>
 
-              {!settings.paymentMethods?.bkashEnabled && !settings.paymentMethods?.nagadEnabled && (
-                <div className="flex items-center justify-between p-3.5 rounded-xl border border-gray-200 bg-gray-50 opacity-65 cursor-not-allowed">
-                  <div>
-                    <p className="text-sm font-semibold text-gray-700">
-                      bKash / নগদ / কার্ড পেমেন্ট
-                    </p>
-                    <p className="text-xs text-gray-500">অ্যাডমিন সেটিংস থেকে চালু করা যাবে</p>
-                  </div>
-                  <span className="text-[11px] font-semibold bg-gray-200 text-gray-600 px-2.5 py-0.5 rounded-full">
-                    Coming Soon
-                  </span>
-                </div>
-              )}
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                              <label className="block text-[11px] font-semibold text-gray-600 mb-1 bn">
+                                আপনার পেমেন্ট নম্বর (ঐচ্ছিক)
+                              </label>
+                              <input
+                                type="tel"
+                                placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন"
+                                value={formData.paymentSenderNumber}
+                                onChange={(e) =>
+                                  setFormData({ ...formData, paymentSenderNumber: e.target.value })
+                                }
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#e90707] outline-none bg-white"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[11px] font-semibold text-gray-600 mb-1 bn">
+                                Transaction ID / TrxID (ঐচ্ছিক)
+                              </label>
+                              <input
+                                type="text"
+                                placeholder="যেমন: 9G7H2K1L0P"
+                                value={formData.transactionId}
+                                onChange={(e) =>
+                                  setFormData({ ...formData, transactionId: e.target.value })
+                                }
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#e90707] outline-none bg-white"
+                              />
+                            </div>
+                          </div>
+                          <p className="text-[11px] text-gray-500 bn">
+                            * চাইলে অর্ডার কনফার্ম করার পর হোয়াটসঅ্যাপে ({settings.phone || '01571250709'}) পেমেন্ট স্ক্রিনশট পাঠাতে পারবেন।
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
             </div>
           </div>
         </div>

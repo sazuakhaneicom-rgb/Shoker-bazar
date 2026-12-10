@@ -603,11 +603,11 @@ export const storeSettings = {
   name: 'শখের বাজার',
   nameEn: 'Shokher-Bazar',
   tagline: 'আপনার পছন্দের সবকিছু এখানে',
-  phone: '01700000000',
-  altPhone: '01700000000',
+  phone: '01571250709',
+  altPhone: '01772570807',
   email: 'demo@gmail.com',
-  whatsapp: '8801700000000',
-  address: '[আপনার ঠিকানা], ঢাকা, বাংলাদেশ',
+  whatsapp: '8801571250709',
+  address: 'রংপুর, কুড়িগ্রাম, বাংলাদেশ',
   socialLinks: {
     facebook: 'https://facebook.com/shokherbazar',
     instagram: 'https://instagram.com/shokherbazar',
@@ -619,7 +619,7 @@ export const storeSettings = {
   },
   freeDeliveryMinOrder: 999,
   currency: '৳',
-  announcementText: 'ফ্রি ডেলিভারি ৯৯৯ টাকার উপরে অর্ডারে! কল করুন: 01700000000',
+  announcementText: 'ফ্রি ডেলিভারি ৯৯৯ টাকার উপরে অর্ডারে! কল করুন: 01571250709',
 };
 
 // ===== FAQs =====

@@ -29,9 +29,11 @@ export default function DigitalInvoice({ order, showToolbar = true }) {
     order.shippingArea === 'insideDhaka' ? 'ঢাকার ভিতরে' : 'ঢাকার বাইরে';
   const paymentLabel =
     order.paymentMethod === 'bkash'
-      ? 'bKash পেমেন্ট'
+      ? 'bKash (Send Money)'
       : order.paymentMethod === 'nagad'
-      ? 'নগদ (Nagad)'
+      ? 'নগদ / Nagad (Send Money)'
+      : order.paymentMethod === 'rocket'
+      ? 'রকেট / Rocket (Send Money)'
       : 'ক্যাশ অন ডেলিভারি (COD)';
 
   const handlePrint = () => {

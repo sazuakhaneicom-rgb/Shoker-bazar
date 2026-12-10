@@ -299,64 +299,41 @@ export default function StoreSettings() {
             <span>অর্ডার তৈরি/কনফার্ম হলে স্বয়ংক্রিয়ভাবে গ্রাহকের ইমেইলে ডিজিটাল মেমো পাঠান</span>
           </label>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="space-y-1.5">
-              <label className="flex items-center gap-2 text-xs font-bold cursor-pointer">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {[
+              { id: 'bkash', label: 'bKash (Send Money)', enabledKey: 'bkashEnabled', numKey: 'bkashNumber' },
+              { id: 'nagad', label: 'Nagad (Send Money)', enabledKey: 'nagadEnabled', numKey: 'nagadNumber' },
+              { id: 'rocket', label: 'Rocket (Send Money)', enabledKey: 'rocketEnabled', numKey: 'rocketNumber' },
+            ].map((pm) => (
+              <div key={pm.id} className="space-y-1.5">
+                <label className="flex items-center gap-2 text-xs font-bold cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(form.paymentMethods?.[pm.enabledKey])}
+                    onChange={(e) =>
+                      setForm({
+                        ...form,
+                        paymentMethods: { ...form.paymentMethods, [pm.enabledKey]: e.target.checked },
+                      })
+                    }
+                    className="accent-[#e90707]"
+                  />
+                  <span>{pm.label} চালু করুন</span>
+                </label>
                 <input
-                  type="checkbox"
-                  checked={Boolean(form.paymentMethods?.bkashEnabled)}
+                  type="text"
+                  placeholder="নম্বর (যেমন: 01772570807)"
+                  value={form.paymentMethods?.[pm.numKey] || ''}
                   onChange={(e) =>
                     setForm({
                       ...form,
-                      paymentMethods: { ...form.paymentMethods, bkashEnabled: e.target.checked },
+                      paymentMethods: { ...form.paymentMethods, [pm.numKey]: e.target.value },
                     })
                   }
-                  className="accent-[#e90707]"
+                  className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs bg-white"
                 />
-                <span>bKash পেমেন্ট চালু করুন</span>
-              </label>
-              <input
-                type="text"
-                placeholder="বিকাশ নম্বর (যেমন: 01700000000)"
-                value={form.paymentMethods?.bkashNumber || ''}
-                onChange={(e) =>
-                  setForm({
-                    ...form,
-                    paymentMethods: { ...form.paymentMethods, bkashNumber: e.target.value },
-                  })
-                }
-                className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs bg-white"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="flex items-center gap-2 text-xs font-bold cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={Boolean(form.paymentMethods?.nagadEnabled)}
-                  onChange={(e) =>
-                    setForm({
-                      ...form,
-                      paymentMethods: { ...form.paymentMethods, nagadEnabled: e.target.checked },
-                    })
-                  }
-                  className="accent-[#e90707]"
-                />
-                <span>Nagad পেমেন্ট চালু করুন</span>
-              </label>
-              <input
-                type="text"
-                placeholder="নগদ নম্বর (যেমন: 01700000000)"
-                value={form.paymentMethods?.nagadNumber || ''}
-                onChange={(e) =>
-                  setForm({
-                    ...form,
-                    paymentMethods: { ...form.paymentMethods, nagadNumber: e.target.value },
-                  })
-                }
-                className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs bg-white"
-              />
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

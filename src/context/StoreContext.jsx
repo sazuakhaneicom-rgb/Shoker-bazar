@@ -23,6 +23,34 @@ const normalizeOrders = (list) =>
     ...o,
     items: (o.items || []).map((it) => ({ ...it, image: assetUrl(it.image) })),
   }));
+const normalizeSettings = (s) => {
+  if (!s || typeof s !== 'object') return initialSettings;
+  const isPlaceholderPhone = !s.phone || s.phone === '01700000000';
+  const isPlaceholderAddr = !s.address || s.address.includes('[আপনার ঠিকানা]');
+  const pm = s.paymentMethods || {};
+  return {
+    ...initialSettings,
+    ...s,
+    phone: isPlaceholderPhone ? '01571250709' : s.phone,
+    altPhone: !s.altPhone || s.altPhone === '01700000000' ? '01772570807' : s.altPhone,
+    whatsapp: !s.whatsapp || s.whatsapp === '8801700000000' ? '8801571250709' : s.whatsapp,
+    address: isPlaceholderAddr ? 'রংপুর, কুড়িগ্রাম, বাংলাদেশ' : s.address,
+    announcementText:
+      !s.announcementText || s.announcementText.includes('01700000000')
+        ? 'ফ্রি ডেলিভারি ৯৯৯ টাকার উপরে অর্ডারে! কল করুন: 01571250709'
+        : s.announcementText,
+    paymentMethods: {
+      ...initialSettings.paymentMethods,
+      ...pm,
+      bkashEnabled: pm.bkashEnabled ?? true,
+      bkashNumber: pm.bkashNumber || '01772570807',
+      nagadEnabled: pm.nagadEnabled ?? true,
+      nagadNumber: pm.nagadNumber || '01772570807',
+      rocketEnabled: pm.rocketEnabled ?? true,
+      rocketNumber: pm.rocketNumber || '01772570807',
+    },
+  };
+};
 
 const StoreContext = createContext();
 
@@ -55,10 +83,12 @@ const initialSettings = {
   footerCopyright: '© ২০২৬ Shokher-Bazar (শখের বাজার) — সর্বস্বত্ব সংরক্ষিত।',
   paymentMethods: {
     codEnabled: true,
-    bkashEnabled: false,
-    bkashNumber: '',
-    nagadEnabled: false,
-    nagadNumber: '',
+    bkashEnabled: true,
+    bkashNumber: '01772570807',
+    nagadEnabled: true,
+    nagadNumber: '01772570807',
+    rocketEnabled: true,
+    rocketNumber: '01772570807',
   },
   promoBanner: {
     badge: 'WELCOME10 • EID20 কুপন কোড',
@@ -321,7 +351,7 @@ export function StoreProvider({ children }) {
   const [coupons, setCoupons, applyCoupons] = useSyncedState('coupons', initialCoupons);
   const [reviews, setReviews, applyReviews] = useSyncedState('reviews', initialReviews);
   const [faqs, setFaqs, applyFaqs] = useSyncedState('faqs', initialFaqs);
-  const [settings, setSettings, applySettings] = useSyncedState('settings', initialSettings);
+  const [settings, setSettings, applySettings] = useSyncedState('settings', initialSettings, normalizeSettings);
   const [pages, setPages, applyPages] = useSyncedState('pages', initialPages);
   const [customPages, setCustomPages, applyCustomPages] = useSyncedState('customPages', initialCustomPages);
   const [messages, setMessages, applyMessages] = useSyncedState('messages', initialMessages);
