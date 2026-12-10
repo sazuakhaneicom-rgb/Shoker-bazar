@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import {
   products as initialProducts,
   categories as initialCategories,
@@ -10,6 +10,7 @@ import {
 } from '../data/demoData';
 import { BRAND_ASSETS } from '../utils/brandAssets';
 import { assetUrl } from '../utils/assetUrl';
+import { subscribeCloudStore, saveCloudKey } from '../utils/cloudStore';
 
 const normalizeProducts = (list) =>
   (list || []).map((p) => ({ ...p, images: (p.images || []).map(assetUrl) }));
@@ -278,34 +279,90 @@ const saveToStorage = (key, value) => {
   }
 };
 
-export function StoreProvider({ children }) {
-  const [products, setProducts] = useState(() => normalizeProducts(loadFromStorage(STORAGE_KEYS.products, initialProducts)));
-  const [categories, setCategories] = useState(() => normalizeCategories(loadFromStorage(STORAGE_KEYS.categories, initialCategories)));
-  const [banners, setBanners] = useState(() => normalizeBanners(loadFromStorage(STORAGE_KEYS.banners, normalizedInitialBanners)));
-  const [orders, setOrders] = useState(() => normalizeOrders(loadFromStorage(STORAGE_KEYS.orders, defaultOrders)));
-  const [coupons, setCoupons] = useState(() => loadFromStorage(STORAGE_KEYS.coupons, initialCoupons));
-  const [reviews, setReviews] = useState(() => loadFromStorage(STORAGE_KEYS.reviews, initialReviews));
-  const [faqs, setFaqs] = useState(() => loadFromStorage(STORAGE_KEYS.faqs, initialFaqs));
-  const [settings, setSettings] = useState(() => loadFromStorage(STORAGE_KEYS.settings, initialSettings));
-  const [pages, setPages] = useState(() => loadFromStorage(STORAGE_KEYS.pages, initialPages));
-  const [customPages, setCustomPages] = useState(() => loadFromStorage(STORAGE_KEYS.customPages, initialCustomPages));
-  const [messages, setMessages] = useState(() => loadFromStorage(STORAGE_KEYS.messages, initialMessages));
-  const [subscribers, setSubscribers] = useState(() => loadFromStorage(STORAGE_KEYS.subscribers, []));
-  const [emailLogs, setEmailLogs] = useState(() => loadFromStorage(STORAGE_KEYS.emailLogs, []));
+function useSyncedState(key, fallback, normalizer) {
+  const [state, setState] = useState(() => {
+    const loaded = loadFromStorage(STORAGE_KEYS[key], fallback);
+    return normalizer ? normalizer(loaded) : loaded;
+  });
+  const stateRef = useRef(state);
+  stateRef.current = state;
 
-  useEffect(() => saveToStorage(STORAGE_KEYS.products, products), [products]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.categories, categories), [categories]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.banners, banners), [banners]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.orders, orders), [orders]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.coupons, coupons), [coupons]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.reviews, reviews), [reviews]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.faqs, faqs), [faqs]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.settings, settings), [settings]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.pages, pages), [pages]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.customPages, customPages), [customPages]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.messages, messages), [messages]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.subscribers, subscribers), [subscribers]);
-  useEffect(() => saveToStorage(STORAGE_KEYS.emailLogs, emailLogs), [emailLogs]);
+  useEffect(() => saveToStorage(STORAGE_KEYS[key], state), [key, state]);
+
+  const setAndSync = useCallback(
+    (updater) => {
+      const next = typeof updater === 'function' ? updater(stateRef.current) : updater;
+      const normalized = normalizer ? normalizer(next) : next;
+      stateRef.current = normalized;
+      setState(normalized);
+      saveCloudKey(key, normalized);
+    },
+    [key, normalizer]
+  );
+
+  const applyRemote = useCallback(
+    (remoteValue) => {
+      if (remoteValue === undefined) return;
+      const normalized = normalizer ? normalizer(remoteValue) : remoteValue;
+      stateRef.current = normalized;
+      setState(normalized);
+    },
+    [normalizer]
+  );
+
+  return [state, setAndSync, applyRemote];
+}
+
+export function StoreProvider({ children }) {
+  const [products, setProducts, applyProducts] = useSyncedState('products', initialProducts, normalizeProducts);
+  const [categories, setCategories, applyCategories] = useSyncedState('categories', initialCategories, normalizeCategories);
+  const [banners, setBanners, applyBanners] = useSyncedState('banners', normalizedInitialBanners, normalizeBanners);
+  const [orders, setOrders, applyOrders] = useSyncedState('orders', defaultOrders, normalizeOrders);
+  const [coupons, setCoupons, applyCoupons] = useSyncedState('coupons', initialCoupons);
+  const [reviews, setReviews, applyReviews] = useSyncedState('reviews', initialReviews);
+  const [faqs, setFaqs, applyFaqs] = useSyncedState('faqs', initialFaqs);
+  const [settings, setSettings, applySettings] = useSyncedState('settings', initialSettings);
+  const [pages, setPages, applyPages] = useSyncedState('pages', initialPages);
+  const [customPages, setCustomPages, applyCustomPages] = useSyncedState('customPages', initialCustomPages);
+  const [messages, setMessages, applyMessages] = useSyncedState('messages', initialMessages);
+  const [subscribers, setSubscribers, applySubscribers] = useSyncedState('subscribers', []);
+  const [emailLogs, setEmailLogs, applyEmailLogs] = useSyncedState('emailLogs', []);
+
+  // Real-time Firestore listener so Super Admin edits appear for all public visitors
+  useEffect(() => {
+    const handlers = {
+      products: applyProducts,
+      categories: applyCategories,
+      banners: applyBanners,
+      orders: applyOrders,
+      coupons: applyCoupons,
+      reviews: applyReviews,
+      faqs: applyFaqs,
+      settings: applySettings,
+      pages: applyPages,
+      customPages: applyCustomPages,
+      messages: applyMessages,
+      subscribers: applySubscribers,
+      emailLogs: applyEmailLogs,
+    };
+    return subscribeCloudStore((key, value) => {
+      handlers[key]?.(value);
+    });
+  }, [
+    applyProducts,
+    applyCategories,
+    applyBanners,
+    applyOrders,
+    applyCoupons,
+    applyReviews,
+    applyFaqs,
+    applySettings,
+    applyPages,
+    applyCustomPages,
+    applyMessages,
+    applySubscribers,
+    applyEmailLogs,
+  ]);
 
   // Live Browser Title & Favicon sync
   useEffect(() => {
