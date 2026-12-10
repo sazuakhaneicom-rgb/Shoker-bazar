@@ -297,16 +297,6 @@ export default function Header() {
                         <Truck size={16} />
                         <span>অর্ডার ট্র্যাক করুন</span>
                       </Link>
-                      {isAdmin && (
-                        <Link
-                          to="/admin"
-                          onClick={() => setAccountMenuOpen(false)}
-                          className="flex items-center gap-2.5 px-4 py-2 text-sm text-[#e90707] font-semibold hover:bg-red-50"
-                        >
-                          <LayoutDashboard size={16} />
-                          <span>অ্যাডমিন প্যানেল</span>
-                        </Link>
-                      )}
                       <hr className="my-1 border-gray-100" />
                       <button
                         onClick={() => {
@@ -370,14 +360,6 @@ export default function Header() {
                 </Link>
               ))}
             </div>
-
-            <Link
-              to="/admin"
-              className="text-xs font-bold text-gray-600 hover:text-[#e90707] transition whitespace-nowrap flex items-center gap-1"
-            >
-              <LayoutDashboard size={13} />
-              <span>Super Admin</span>
-            </Link>
           </div>
         </nav>
       </header>
@@ -498,13 +480,6 @@ export default function Header() {
                     {pg.title}
                   </Link>
                 ))}
-                <Link
-                  to="/admin"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 text-sm font-bold text-[#e90707]"
-                >
-                  সুপার অ্যাডমিন প্যানেল
-                </Link>
               </div>
             </div>
           </div>

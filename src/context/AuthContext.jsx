@@ -60,28 +60,36 @@ export function AuthProvider({ children }) {
     return newUser;
   };
 
-  // Demo admin sign in
-  const signInAsAdmin = async () => {
+  // Super Admin sign in (email + password)
+  const signInAdmin = async (email, password) => {
     setLoading(true);
-    await new Promise(resolve => setTimeout(resolve, 500));
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    const cleanEmail = (email || '').trim().toLowerCase();
+    if (cleanEmail !== 'sazu@gmail.com' || password !== '123456') {
+      setLoading(false);
+      return { success: false, error: 'ইমেইল অথবা পাসওয়ার্ড সঠিক নয়।' };
+    }
     const adminUser = {
-      id: 'admin_001',
-      name: 'অ্যাডমিন',
-      phone: '01700000000',
-      email: 'demo@gmail.com',
+      id: 'admin_sazu',
+      name: 'Sazu (Super Admin)',
+      phone: '01571250709',
+      email: 'sazu@gmail.com',
       role: 'admin',
       createdAt: new Date().toISOString(),
     };
     setUser(adminUser);
     setLoading(false);
-    return adminUser;
+    return { success: true, user: adminUser };
   };
+
+  // Legacy demo helper kept for compatibility if referenced
+  const signInAsAdmin = () => signInAdmin('sazu@gmail.com', '123456');
 
   const signOut = () => {
     setUser(null);
   };
 
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = user?.role === 'admin' && user?.email === 'sazu@gmail.com';
 
   return (
     <AuthContext.Provider value={{
@@ -91,6 +99,7 @@ export function AuthProvider({ children }) {
       isAdmin,
       signIn,
       signUp,
+      signInAdmin,
       signInAsAdmin,
       signOut,
     }}>

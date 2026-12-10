@@ -179,22 +179,6 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link to="/admin" className="text-red-400 hover:text-red-300 font-semibold inline-block transition">
-                  সুপার অ্যাডমিন প্যানেল
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="/master-prompt-generator.html"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-amber-400 hover:translate-x-1 inline-flex items-center gap-1.5 transition text-amber-400/90 font-medium text-xs"
-                >
-                  <span>মাস্টার প্রমট আর্কিটেক্ট</span>
-                  <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">AI</span>
-                </a>
-              </li>
             </ul>
           </div>
 
