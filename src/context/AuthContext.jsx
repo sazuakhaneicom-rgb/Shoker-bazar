@@ -82,9 +82,6 @@ export function AuthProvider({ children }) {
     return { success: true, user: adminUser };
   };
 
-  // Legacy demo helper kept for compatibility if referenced
-  const signInAsAdmin = () => signInAdmin('sazu@gmail.com', '123456');
-
   const signOut = () => {
     setUser(null);
   };
@@ -100,7 +97,6 @@ export function AuthProvider({ children }) {
       signIn,
       signUp,
       signInAdmin,
-      signInAsAdmin,
       signOut,
     }}>
       {children}

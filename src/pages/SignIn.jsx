@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Phone, Lock, LogIn, Shield } from 'lucide-react';
+import { Phone, Lock, LogIn } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useStore } from '../context/StoreContext';
 import BrandLogo from '../components/ui/BrandLogo';
 
 export default function SignIn() {
   const navigate = useNavigate();
-  const { signIn, signInAsAdmin, loading } = useAuth();
+  const { signIn, loading } = useAuth();
   const { settings } = useStore();
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
@@ -17,11 +17,6 @@ export default function SignIn() {
     if (!phone.trim() || !password.trim()) return;
     await signIn(phone.trim(), password);
     navigate('/account');
-  };
-
-  const handleAdminDemo = async () => {
-    await signInAsAdmin();
-    navigate('/admin');
   };
 
   return (
@@ -102,15 +97,6 @@ export default function SignIn() {
             className="w-full py-2.5 px-4 border border-gray-300 hover:bg-gray-50 rounded-full text-sm font-semibold text-gray-700 transition bn"
           >
             Google (Demo) দিয়ে লগ ইন করুন
-          </button>
-
-          <button
-            type="button"
-            onClick={handleAdminDemo}
-            className="w-full py-2.5 px-4 bg-[#1e2939] hover:bg-gray-800 text-white rounded-full text-xs font-semibold flex items-center justify-center gap-2 transition bn"
-          >
-            <Shield size={15} />
-            ডেমো অ্যাডমিন হিসেবে লগ ইন করুন
           </button>
         </div>
 
