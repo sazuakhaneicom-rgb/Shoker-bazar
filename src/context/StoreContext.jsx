@@ -48,6 +48,13 @@ const normalizeSettings = (s) => {
       nagadNumber: pm.nagadNumber || '01772570807',
       rocketEnabled: pm.rocketEnabled ?? true,
       rocketNumber: pm.rocketNumber || '01772570807',
+      bkashType: pm.bkashType || 'Send Money (Personal)',
+      nagadType: pm.nagadType || 'Send Money (Personal)',
+      rocketType: pm.rocketType || 'Send Money (Personal)',
+    },
+    paymentPage: {
+      ...initialSettings.paymentPage,
+      ...(s.paymentPage || {}),
     },
   };
 };
@@ -85,10 +92,24 @@ const initialSettings = {
     codEnabled: true,
     bkashEnabled: true,
     bkashNumber: '01772570807',
+    bkashType: 'Send Money (Personal)',
     nagadEnabled: true,
     nagadNumber: '01772570807',
+    nagadType: 'Send Money (Personal)',
     rocketEnabled: true,
     rocketNumber: '01772570807',
+    rocketType: 'Send Money (Personal)',
+  },
+  paymentPage: {
+    title: 'সহজ পেমেন্ট পদ্ধতি',
+    subtitle: 'বিকাশ, নগদ, রকেট (Send Money) অথবা ক্যাশ অন ডেলিভারিতে নিরাপদে পেমেন্ট করুন',
+    notice: 'পেমেন্ট সম্পন্ন করার পর আপনার ট্রানজেকশন আইডি (TrxID) চেকআউটে দিন অথবা আমাদের হোয়াটসঅ্যাপে স্ক্রিনশট পাঠিয়ে দিন।',
+    steps: [
+      'আপনার পছন্দের মোবাইল ব্যাংকিং (বিকাশ / নগদ / রকেট) বেছে নিন',
+      'প্রদত্ত পার্সোনাল নম্বরে Send Money করুন',
+      'চেকআউটে TrxID দিন অথবা হোয়াটসঅ্যাপে কনফার্ম করুন',
+    ],
+    supportNote: 'পেমেন্ট সংক্রান্ত যেকোনো সহায়তার জন্য কল বা হোয়াটসঅ্যাপ করুন',
   },
   promoBanner: {
     badge: 'WELCOME10 • EID20 কুপন কোড',

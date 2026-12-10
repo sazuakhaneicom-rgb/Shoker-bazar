@@ -169,6 +169,11 @@ export default function Footer() {
                   শর্তাবলী (Terms)
                 </Link>
               </li>
+              <li>
+                <Link to="/payment" className="hover:text-white hover:translate-x-1 inline-block transition">
+                  পেমেন্ট পদ্ধতি
+                </Link>
+              </li>
               {infoPages.map((pg) => (
                 <li key={pg.id}>
                   <Link

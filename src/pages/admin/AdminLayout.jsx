@@ -23,6 +23,7 @@ import {
   Eye,
   EyeOff,
   LogOut,
+  CreditCard,
 } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -146,6 +147,7 @@ export default function AdminLayout() {
         { to: '/admin/logo', label: 'লোগো ও ব্র্যান্ডিং', icon: Sparkles },
         { to: '/admin/banners', label: 'ব্যানার ও পোস্টার', icon: ImageIcon },
         { to: '/admin/pages', label: 'পেজ ও নীতিমালা CMS', icon: FileText },
+        { to: '/admin/payment', label: 'পেমেন্ট পেজ', icon: CreditCard },
         { to: '/admin/faqs', label: 'FAQ ম্যানেজার', icon: HelpCircle },
       ],
     },

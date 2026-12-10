@@ -35,6 +35,7 @@ import ContactUs from './pages/ContactUs';
 import FAQ from './pages/FAQ';
 import PolicyPage from './pages/PolicyPage';
 import CustomPage from './pages/CustomPage';
+import PaymentPage from './pages/PaymentPage';
 
 // Super Admin
 import AdminLayout from './pages/admin/AdminLayout';
@@ -50,6 +51,7 @@ import InboxManager from './pages/admin/InboxManager';
 import CustomerManager from './pages/admin/CustomerManager';
 import StoreSettings from './pages/admin/StoreSettings';
 import LogoBranding from './pages/admin/LogoBranding';
+import PaymentManager from './pages/admin/PaymentManager';
 
 function StorefrontLayout() {
   return (
@@ -102,6 +104,7 @@ function App() {
                     <Route path="/return-policy" element={<PolicyPage type="return" />} />
                     <Route path="/terms-conditions" element={<PolicyPage type="terms" />} />
                     <Route path="/shipping-policy" element={<PolicyPage type="shipping" />} />
+                    <Route path="/payment" element={<PaymentPage />} />
                     <Route path="/page/:slug" element={<CustomPage />} />
                   </Route>
 
@@ -118,6 +121,7 @@ function App() {
                     <Route path="faqs" element={<FaqManager />} />
                     <Route path="inbox" element={<InboxManager />} />
                     <Route path="customers" element={<CustomerManager />} />
+                    <Route path="payment" element={<PaymentManager />} />
                     <Route path="settings" element={<StoreSettings />} />
                   </Route>
                 </Routes>

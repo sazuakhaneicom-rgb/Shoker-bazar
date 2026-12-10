@@ -275,10 +275,15 @@ export default function Checkout() {
 
           {/* Payment Method */}
           <div className="p-5 sm:p-6 rounded-2xl border border-gray-200 bg-white space-y-3">
-            <h2 className="text-lg font-bold text-gray-900 bn flex items-center gap-2">
-              <ShieldCheck size={19} className="text-[#e90707]" />
-              পেমেন্ট মেথড
-            </h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-lg font-bold text-gray-900 bn flex items-center gap-2">
+                <ShieldCheck size={19} className="text-[#e90707]" />
+                পেমেন্ট মেথড
+              </h2>
+              <Link to="/payment" className="text-xs font-semibold text-[#e90707] hover:underline bn">
+                পেমেন্ট গাইড দেখুন →
+              </Link>
+            </div>
 
             <div className="space-y-2.5">
               {settings.paymentMethods?.codEnabled !== false && (
