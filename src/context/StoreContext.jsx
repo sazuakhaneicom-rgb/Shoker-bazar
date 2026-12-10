@@ -9,6 +9,19 @@ import {
   storeSettings as baseSettings,
 } from '../data/demoData';
 import { BRAND_ASSETS } from '../utils/brandAssets';
+import { assetUrl } from '../utils/assetUrl';
+
+const normalizeProducts = (list) =>
+  (list || []).map((p) => ({ ...p, images: (p.images || []).map(assetUrl) }));
+const normalizeCategories = (list) =>
+  (list || []).map((c) => ({ ...c, image: assetUrl(c.image) }));
+const normalizeBanners = (list) =>
+  (list || []).map((b) => ({ ...b, image: assetUrl(b.image) }));
+const normalizeOrders = (list) =>
+  (list || []).map((o) => ({
+    ...o,
+    items: (o.items || []).map((it) => ({ ...it, image: assetUrl(it.image) })),
+  }));
 
 const StoreContext = createContext();
 
@@ -266,10 +279,10 @@ const saveToStorage = (key, value) => {
 };
 
 export function StoreProvider({ children }) {
-  const [products, setProducts] = useState(() => loadFromStorage(STORAGE_KEYS.products, initialProducts));
-  const [categories, setCategories] = useState(() => loadFromStorage(STORAGE_KEYS.categories, initialCategories));
-  const [banners, setBanners] = useState(() => loadFromStorage(STORAGE_KEYS.banners, normalizedInitialBanners));
-  const [orders, setOrders] = useState(() => loadFromStorage(STORAGE_KEYS.orders, defaultOrders));
+  const [products, setProducts] = useState(() => normalizeProducts(loadFromStorage(STORAGE_KEYS.products, initialProducts)));
+  const [categories, setCategories] = useState(() => normalizeCategories(loadFromStorage(STORAGE_KEYS.categories, initialCategories)));
+  const [banners, setBanners] = useState(() => normalizeBanners(loadFromStorage(STORAGE_KEYS.banners, normalizedInitialBanners)));
+  const [orders, setOrders] = useState(() => normalizeOrders(loadFromStorage(STORAGE_KEYS.orders, defaultOrders)));
   const [coupons, setCoupons] = useState(() => loadFromStorage(STORAGE_KEYS.coupons, initialCoupons));
   const [reviews, setReviews] = useState(() => loadFromStorage(STORAGE_KEYS.reviews, initialReviews));
   const [faqs, setFaqs] = useState(() => loadFromStorage(STORAGE_KEYS.faqs, initialFaqs));
@@ -631,10 +644,10 @@ export function StoreProvider({ children }) {
 
   // === Reset Demo Data ===
   const resetDemoData = () => {
-    setProducts(initialProducts);
-    setCategories(initialCategories);
-    setBanners(normalizedInitialBanners);
-    setOrders(defaultOrders);
+    setProducts(normalizeProducts(initialProducts));
+    setCategories(normalizeCategories(initialCategories));
+    setBanners(normalizeBanners(normalizedInitialBanners));
+    setOrders(normalizeOrders(defaultOrders));
     setCoupons(initialCoupons);
     setReviews(initialReviews);
     setFaqs(initialFaqs);

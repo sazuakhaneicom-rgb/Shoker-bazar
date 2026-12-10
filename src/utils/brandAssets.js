@@ -3,12 +3,14 @@ import brandIconDark from '../assets/brand-icon-dark.png';
 import brandFullLight from '../assets/brand-logo-full-light.png';
 import brandFullDark from '../assets/brand-logo-full-dark.png';
 
+import { assetUrl } from './assetUrl';
+
 export const BRAND_ASSETS = {
   iconLight: brandIconLight,
   iconDark: brandIconDark,
   fullLight: brandFullLight,
   fullDark: brandFullDark,
-  favicon: '/favicon.png',
+  favicon: assetUrl('/favicon.png'),
 };
 
 export function resolveBrandLogo({
