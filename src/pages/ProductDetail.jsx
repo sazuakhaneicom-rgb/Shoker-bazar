@@ -304,6 +304,16 @@ export default function ProductDetail() {
 
           {/* Quantity & Primary CTAs */}
           <div className="space-y-3 pt-2">
+            {/* Live Bill Preview */}
+            <div className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-red-50/70 border border-red-100 text-xs sm:text-sm bn">
+              <span className="text-gray-700 font-medium">
+                মোট বিল ({quantity} পিস × ৳{activePrice}):
+              </span>
+              <span className="text-base font-extrabold text-[#e90707]">
+                ৳{(activePrice * quantity).toLocaleString('en-US')}
+              </span>
+            </div>
+
             <div className="flex flex-wrap items-center gap-3">
               {/* Qty Stepper */}
               <div className="inline-flex items-center border border-gray-300 rounded-full bg-white h-12 px-2">

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Truck, ShieldCheck, CheckCircle2, Tag, Lock, Loader2, Copy, Check } from 'lucide-react';
+import { Truck, ShieldCheck, CheckCircle2, Tag, Lock, Loader2, Copy, Check, ArrowLeft, ChevronDown, ChevronUp } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useStore } from '../context/StoreContext';
 import { useAuth } from '../context/AuthContext';
@@ -30,6 +30,7 @@ export default function Checkout() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [processingStep, setProcessingStep] = useState(1);
   const [copiedMethod, setCopiedMethod] = useState('');
+  const [summaryOpen, setSummaryOpen] = useState(false);
 
   if (items.length === 0) {
     return (
@@ -120,12 +121,90 @@ export default function Checkout() {
   };
 
   return (
-    <div className="container py-8 md:py-10">
-      <div className="mb-7 pb-4 border-b border-gray-100">
-        <h1 className="text-2xl md:text-3xl font-bold text-gray-900 bn">চেকআউট</h1>
-        <p className="text-sm text-gray-500 mt-1 bn">
-          নিচের তথ্যগুলো পূরণ করে আপনার অর্ডার কনফার্ম করুন
-        </p>
+    <div className="container py-6 md:py-10 pb-28 lg:pb-10">
+      {/* Minimal Distraction-Free Checkout Header */}
+      <div className="mb-6 pb-4 border-b border-gray-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <Link
+            to="/my-cart"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-[#e90707] mb-1.5 bn"
+          >
+            <ArrowLeft size={14} /> কার্টে ফিরে যান
+          </Link>
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-2xl md:text-3xl font-bold text-gray-900 bn">চেকআউট</h1>
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold bn">
+              <Lock size={11} /> নিরাপদ
+            </span>
+          </div>
+          <p className="text-xs sm:text-sm text-gray-500 mt-1 bn">
+            নিচের তথ্যগুলো পূরণ করে আপনার অর্ডার কনফার্ম করুন
+          </p>
+        </div>
+      </div>
+
+      {/* Mobile Collapsible Order Summary */}
+      <div className="lg:hidden mb-5 rounded-2xl border border-gray-200 bg-gray-50 overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setSummaryOpen(!summaryOpen)}
+          className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            {items[0]?.image && (
+              <img
+                src={items[0].image}
+                alt={items[0].name}
+                className="w-10 h-10 rounded-lg object-cover border border-gray-200 shrink-0"
+              />
+            )}
+            <div className="min-w-0">
+              <p className="text-xs font-bold text-gray-900 bn flex items-center gap-1">
+                অর্ডার সামারি ({items.length}টি আইটেম)
+                {summaryOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+              </p>
+              <p className="text-[11px] text-gray-500 bn">
+                {summaryOpen ? 'বন্ধ করতে ট্যাপ করুন' : 'বিস্তারিত দেখতে ট্যাপ করুন'}
+              </p>
+            </div>
+          </div>
+          <span className="text-base font-extrabold text-[#e90707] shrink-0">
+            ৳{total.toLocaleString('en-US')}
+          </span>
+        </button>
+
+        {summaryOpen && (
+          <div className="px-4 pb-4 pt-2 border-t border-gray-200 space-y-3 bg-white">
+            {items.map((item) => (
+              <div key={item.itemKey} className="flex items-center justify-between gap-2 text-xs">
+                <span className="text-gray-700 truncate bn">
+                  {item.name} × {item.quantity}
+                </span>
+                <span className="font-bold text-gray-900 shrink-0">
+                  ৳{(item.price * item.quantity).toLocaleString('en-US')}
+                </span>
+              </div>
+            ))}
+            <div className="pt-2 border-t border-gray-100 space-y-1 text-xs text-gray-600">
+              <div className="flex justify-between">
+                <span>সাবটোটাল:</span>
+                <span className="font-semibold text-gray-900">৳{subtotal}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>ডেলিভারি চার্জ:</span>
+                <span className="font-semibold text-gray-900">
+                  {shippingCharge === 0 ? 'ফ্রি!' : `৳${shippingCharge}`}
+                </span>
+              </div>
+              {discount > 0 && (
+                <div className="flex justify-between text-green-600">
+                  <span>কুপন ছাড়:</span>
+                  <span className="font-semibold">-৳{discount}</span>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
       </div>
 
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -174,23 +253,10 @@ export default function Checkout() {
 
             <div>
               <label className="block text-xs font-semibold text-gray-700 mb-1.5 bn">
-                ইমেইল (ঐচ্ছিক)
-              </label>
-              <input
-                type="email"
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                placeholder="demo@gmail.com"
-                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:border-[#e90707] outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1.5 bn">
                 সম্পূর্ণ ডেলিভারি ঠিকানা *
               </label>
               <textarea
-                rows={3}
+                rows={2}
                 required
                 value={formData.address}
                 onChange={(e) => setFormData({ ...formData, address: e.target.value })}
@@ -199,17 +265,32 @@ export default function Checkout() {
               />
             </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1.5 bn">
-                বিশেষ নোট (ঐচ্ছিক)
-              </label>
-              <input
-                type="text"
-                value={formData.notes}
-                onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                placeholder="যেমন: বিকাল ৫টার পর ডেলিভারি করবেন"
-                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:border-[#e90707] outline-none"
-              />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1.5 bn">
+                  ইমেইল (ঐচ্ছিক)
+                </label>
+                <input
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  placeholder="demo@gmail.com"
+                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:border-[#e90707] outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1.5 bn">
+                  বিশেষ নোট (ঐচ্ছিক)
+                </label>
+                <input
+                  type="text"
+                  value={formData.notes}
+                  onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                  placeholder="যেমন: বিকাল ৫টার পর ডেলিভারি করবেন"
+                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:border-[#e90707] outline-none"
+                />
+              </div>
             </div>
           </div>
 
@@ -557,6 +638,35 @@ export default function Checkout() {
             ) : (
               <>
                 <Lock size={17} />
+                <span>অর্ডার কনফার্ম করুন</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        {/* Sticky Mobile Bottom Order Bar */}
+        <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-gray-200 px-4 py-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3">
+          <div>
+            <p className="text-[11px] text-gray-500 font-semibold bn">সর্বমোট</p>
+            <p className="text-lg font-extrabold text-[#e90707] leading-tight">
+              ৳{total.toLocaleString('en-US')}
+            </p>
+          </div>
+          <button
+            type="submit"
+            disabled={isProcessing}
+            className={`flex-1 max-w-[230px] btn-primary py-3 text-sm font-bold shadow-md flex items-center justify-center gap-1.5 transition ${
+              isProcessing ? 'opacity-80 cursor-wait' : ''
+            }`}
+          >
+            {isProcessing ? (
+              <>
+                <Loader2 size={16} className="animate-spin" />
+                <span>প্রসেস হচ্ছে...</span>
+              </>
+            ) : (
+              <>
+                <Lock size={15} />
                 <span>অর্ডার কনফার্ম করুন</span>
               </>
             )}
