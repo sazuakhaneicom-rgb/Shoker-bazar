@@ -14,6 +14,7 @@ import CartDrawer from './components/layout/CartDrawer';
 import WhatsAppFloat from './components/layout/WhatsAppFloat';
 import ScrollToTop from './components/layout/ScrollToTop';
 import ScrollToTopOnNav from './components/layout/ScrollToTopOnNav';
+import OfflineModal from './components/ui/OfflineModal';
 
 // Pages
 import Home from './pages/Home';
@@ -79,6 +80,7 @@ function App() {
           <CartProvider>
             <WishlistProvider>
               <Router>
+                <OfflineModal />
                 <ScrollToTopOnNav />
                 <Routes>
                   {/* Storefront Routes */}
