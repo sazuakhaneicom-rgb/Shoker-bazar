@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Truck, ShieldCheck, CheckCircle2, Tag, Lock, Loader2, ArrowLeft, ChevronDown, ChevronUp, CreditCard, Check } from 'lucide-react';
+import { Truck, ShieldCheck, CheckCircle2, Tag, Lock, Unlock, Loader2, ArrowLeft, ChevronDown, ChevronUp, CreditCard, Check } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useStore } from '../context/StoreContext';
 import { useAuth } from '../context/AuthContext';
@@ -66,6 +66,46 @@ export default function Checkout() {
     setCouponState({ ...res, code: couponInput.trim().toUpperCase() });
   };
 
+  const isDeliveryReady = Boolean(
+    formData.customerName.trim() &&
+      formData.phone.trim().length >= 11 &&
+      formData.address.trim()
+  );
+
+  const finalizeOrder = (trxIdOverride = '') => {
+    if (isProcessing) return;
+    setIsProcessing(true);
+    setProcessingStep(1);
+
+    setTimeout(() => setProcessingStep(2), 450);
+    setTimeout(() => setProcessingStep(3), 900);
+
+    setTimeout(() => {
+      const createdOrder = placeOrder({
+        customerName: formData.customerName.trim(),
+        phone: formData.phone.trim(),
+        email: formData.email.trim() || 'demo@gmail.com',
+        address: formData.address.trim(),
+        notes: formData.notes.trim(),
+        shippingArea: formData.shippingArea,
+        shippingCharge,
+        paymentMethod: formData.paymentMethod || 'cod',
+        paymentSenderNumber: formData.paymentSenderNumber.trim(),
+        transactionId: (trxIdOverride || formData.transactionId).trim(),
+        items,
+        subtotal,
+        discount,
+        couponCode: couponState?.valid ? couponState.code : null,
+        total,
+      });
+
+      clearCart();
+      navigate(`/order-confirmation?orderId=${createdOrder.id}&celebrate=true`, {
+        state: { order: createdOrder, celebrate: true },
+      });
+    }, 1350);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (isProcessing) return;
@@ -84,45 +124,12 @@ export default function Checkout() {
       return;
     }
 
-    // Start animated multi-stage processing
-    setIsProcessing(true);
-    setProcessingStep(1);
+    if (activeMfs && !formData.transactionId.trim()) {
+      setMfsModalOpen(true);
+      return;
+    }
 
-    // Stage 2: 450ms
-    setTimeout(() => {
-      setProcessingStep(2);
-    }, 450);
-
-    // Stage 3: 900ms
-    setTimeout(() => {
-      setProcessingStep(3);
-    }, 900);
-
-    // Finalize order & redirect with celebration trigger: 1350ms
-    setTimeout(() => {
-      const createdOrder = placeOrder({
-        customerName: formData.customerName.trim(),
-        phone: formData.phone.trim(),
-        email: formData.email.trim() || 'demo@gmail.com',
-        address: formData.address.trim(),
-        notes: formData.notes.trim(),
-        shippingArea: formData.shippingArea,
-        shippingCharge,
-        paymentMethod: formData.paymentMethod || 'cod',
-        paymentSenderNumber: formData.paymentSenderNumber.trim(),
-        transactionId: formData.transactionId.trim(),
-        items,
-        subtotal,
-        discount,
-        couponCode: couponState?.valid ? couponState.code : null,
-        total,
-      });
-
-      clearCart();
-      navigate(`/order-confirmation?orderId=${createdOrder.id}&celebrate=true`, {
-        state: { order: createdOrder, celebrate: true },
-      });
-    }, 1350);
+    finalizeOrder();
   };
 
   return (
@@ -430,58 +437,12 @@ export default function Checkout() {
               })}
             </div>
 
-            {activeMfs && (
-              <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="text-xs text-gray-700 bn">
-                    <p className="font-bold text-gray-900">
-                      {activeMfs.nameBn} ({activeMfs.name}) — {activeMfs.type}
-                    </p>
-                    <p>
-                      নম্বর: <strong className="font-mono text-gray-900">{activeMfs.number}</strong> • পরিমাণ:{' '}
-                      <strong className="text-[#e90707]">৳{total.toLocaleString('en-US')}</strong>
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setMfsModalOpen(true)}
-                    className="px-4 py-2 rounded-xl text-white text-xs font-bold shadow-xs hover:opacity-95 transition cursor-pointer bn"
-                    style={{ backgroundColor: activeMfs.primaryColor }}
-                  >
-                    {formData.transactionId ? 'TrxID পরিবর্তন / দেখুন' : `${activeMfs.name} দিয়ে ভেরিফাই করুন`}
-                  </button>
-                </div>
-
-                {formData.transactionId && (
-                  <div className="flex items-center gap-2 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-bold bn">
-                    <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
-                    <span>
-                      ভেরিফাইড Transaction ID: <span className="font-mono">{formData.transactionId}</span>
-                    </span>
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <input
-                    type="tel"
-                    placeholder="আপনার পেমেন্ট নম্বর (ঐচ্ছিক)"
-                    value={formData.paymentSenderNumber}
-                    onChange={(e) =>
-                      setFormData({ ...formData, paymentSenderNumber: e.target.value })
-                    }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#e90707] outline-none bg-white"
-                  />
-                  <input
-                    type="text"
-                    placeholder="Transaction ID / TrxID (ঐচ্ছিক)"
-                    value={formData.transactionId}
-                    onChange={(e) =>
-                      setFormData({ ...formData, transactionId: e.target.value })
-                    }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#e90707] outline-none bg-white"
-                  />
-                </div>
+            {activeMfs && formData.transactionId && (
+              <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-bold bn">
+                <span className="flex items-center gap-2">
+                  <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
+                  ভেরিফাইড Transaction ID: <span className="font-mono">{formData.transactionId}</span>
+                </span>
               </div>
             )}
           </div>
@@ -598,7 +559,7 @@ export default function Checkout() {
               </>
             ) : (
               <>
-                <Lock size={17} />
+                {isDeliveryReady ? <Unlock size={17} /> : <Lock size={17} />}
                 <span>অর্ডার কনফার্ম করুন</span>
               </>
             )}
@@ -627,7 +588,7 @@ export default function Checkout() {
               </>
             ) : (
               <>
-                <Lock size={15} />
+                {isDeliveryReady ? <Unlock size={15} /> : <Lock size={15} />}
                 <span>অর্ডার কনফার্ম করুন</span>
               </>
             )}
@@ -644,12 +605,14 @@ export default function Checkout() {
         method={activeMfs}
         amount={total}
         onClose={() => setMfsModalOpen(false)}
-        onVerified={(rec) =>
+        onVerified={(rec) => {
           setFormData((prev) => ({
             ...prev,
             transactionId: rec.transactionId,
-          }))
-        }
+          }));
+          setMfsModalOpen(false);
+          finalizeOrder(rec.transactionId);
+        }}
       />
     </div>
   );
