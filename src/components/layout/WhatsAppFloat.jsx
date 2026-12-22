@@ -1,8 +1,12 @@
+import { useLocation } from 'react-router-dom';
 import { useStore } from '../../context/StoreContext';
 import whatsappLogo from '../../assets/whatsapp-logo.png';
 
 export default function WhatsAppFloat() {
+  const { pathname } = useLocation();
   const { settings } = useStore();
+
+  if (pathname === '/checkout') return null;
   const message = encodeURIComponent(
     `আসসালামু আলাইকুম! ${settings.nameEn || 'Shokher-Bazar'} থেকে একটি পণ্য সম্পর্কে জানতে চাই।`
   );

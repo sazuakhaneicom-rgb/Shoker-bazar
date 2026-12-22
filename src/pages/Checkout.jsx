@@ -33,6 +33,7 @@ export default function Checkout() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [processingStep, setProcessingStep] = useState(1);
   const [summaryOpen, setSummaryOpen] = useState(false);
+  const [showOptionalFields, setShowOptionalFields] = useState(false);
   const [mfsModalOpen, setMfsModalOpen] = useState(false);
 
   const mfsMethods = getMfsMethods(settings.paymentMethods).filter((m) => m.enabled);
@@ -323,45 +324,58 @@ export default function Checkout() {
               )}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5 bn">
-                  ইমেইল (ঐচ্ছিক)
-                </label>
-                <input
-                  id="checkout-email"
-                  type="text"
-                  inputMode="email"
-                  value={formData.email}
-                  onChange={(e) => {
-                    setFormData({ ...formData, email: e.target.value });
-                    if (fieldErrors.email) setFieldErrors({ ...fieldErrors, email: '' });
-                  }}
-                  placeholder="name@gmail.com"
-                  className={`w-full px-3.5 py-2.5 border rounded-xl text-sm outline-none ${
-                    fieldErrors.email
-                      ? 'border-red-500 bg-red-50/40'
-                      : 'border-gray-300 focus:border-[#e90707]'
-                  }`}
-                />
-                {fieldErrors.email && (
-                  <p className="mt-1 text-xs font-semibold text-red-600 bn">{fieldErrors.email}</p>
-                )}
-              </div>
+            <button
+              type="button"
+              onClick={() => setShowOptionalFields(!showOptionalFields)}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-[#e90707] transition cursor-pointer bn"
+            >
+              {showOptionalFields ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+              <span>
+                {showOptionalFields ? 'ইমেইল / নোট লুকান' : '+ ইমেইল বা বিশেষ নোট যোগ করুন (ঐচ্ছিক)'}
+              </span>
+            </button>
 
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5 bn">
-                  বিশেষ নোট (ঐচ্ছিক)
-                </label>
-                <input
-                  type="text"
-                  value={formData.notes}
-                  onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  placeholder="যেমন: বিকাল ৫টার পর ডেলিভারি করবেন"
-                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:border-[#e90707] outline-none"
-                />
+            {(showOptionalFields || fieldErrors.email) && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1.5 bn">
+                    ইমেইল (ঐচ্ছিক)
+                  </label>
+                  <input
+                    id="checkout-email"
+                    type="text"
+                    inputMode="email"
+                    value={formData.email}
+                    onChange={(e) => {
+                      setFormData({ ...formData, email: e.target.value });
+                      if (fieldErrors.email) setFieldErrors({ ...fieldErrors, email: '' });
+                    }}
+                    placeholder="name@gmail.com"
+                    className={`w-full px-3.5 py-2.5 border rounded-xl text-sm outline-none ${
+                      fieldErrors.email
+                        ? 'border-red-500 bg-red-50/40'
+                        : 'border-gray-300 focus:border-[#e90707]'
+                    }`}
+                  />
+                  {fieldErrors.email && (
+                    <p className="mt-1 text-xs font-semibold text-red-600 bn">{fieldErrors.email}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1.5 bn">
+                    বিশেষ নোট (ঐচ্ছিক)
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.notes}
+                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                    placeholder="যেমন: বিকাল ৫টার পর ডেলিভারি করবেন"
+                    className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:border-[#e90707] outline-none"
+                  />
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Shipping Area */}
@@ -436,32 +450,7 @@ export default function Checkout() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {settings.paymentMethods?.codEnabled !== false && (
-                <button
-                  type="button"
-                  onClick={() => setFormData({ ...formData, paymentMethod: 'cod' })}
-                  className={`relative p-3.5 rounded-2xl border-2 flex flex-col items-center justify-center gap-2 transition cursor-pointer bg-white ${
-                    formData.paymentMethod === 'cod'
-                      ? 'border-emerald-600 shadow-sm ring-4 ring-emerald-500/15'
-                      : 'border-gray-200 hover:border-gray-300'
-                  }`}
-                >
-                  {formData.paymentMethod === 'cod' && (
-                    <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow">
-                      <Check size={12} strokeWidth={3} />
-                    </span>
-                  )}
-                  <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
-                    <CreditCard size={22} />
-                  </div>
-                  <div className="text-center">
-                    <p className="text-xs font-extrabold text-gray-900 bn">ক্যাশ অন ডেলিভারি</p>
-                    <p className="text-[10px] text-gray-500">COD</p>
-                  </div>
-                </button>
-              )}
-
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
               {mfsMethods.map((m) => {
                 const isSelected = formData.paymentMethod === m.id;
                 return (
@@ -469,7 +458,7 @@ export default function Checkout() {
                     key={m.id}
                     type="button"
                     onClick={() => setFormData({ ...formData, paymentMethod: m.id })}
-                    className={`relative p-3.5 rounded-2xl border-2 flex flex-col items-center justify-center gap-2 transition cursor-pointer bg-white ${
+                    className={`relative p-3 sm:p-3.5 rounded-2xl border-2 flex flex-col items-center justify-center gap-2 transition cursor-pointer bg-white ${
                       isSelected
                         ? `${m.borderClass} shadow-sm ring-4 ${m.ringClass}`
                         : 'border-gray-200 hover:border-gray-300'
@@ -494,6 +483,35 @@ export default function Checkout() {
                 );
               })}
             </div>
+
+            {settings.paymentMethods?.codEnabled !== false && (
+              <button
+                type="button"
+                onClick={() => setFormData({ ...formData, paymentMethod: 'cod' })}
+                className={`relative w-full p-3.5 rounded-2xl border-2 flex items-center justify-between gap-3 transition cursor-pointer bg-white ${
+                  formData.paymentMethod === 'cod'
+                    ? 'border-emerald-600 shadow-sm ring-4 ring-emerald-500/15'
+                    : 'border-gray-200 hover:border-gray-300'
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
+                    <CreditCard size={20} />
+                  </div>
+                  <div className="text-left">
+                    <p className="text-xs sm:text-sm font-extrabold text-gray-900 bn">
+                      ক্যাশ অন ডেলিভারি (COD)
+                    </p>
+                    <p className="text-[11px] text-gray-500 bn">পণ্য হাতে পেয়ে টাকা পরিশোধ করুন</p>
+                  </div>
+                </div>
+                {formData.paymentMethod === 'cod' && (
+                  <span className="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow shrink-0">
+                    <Check size={14} strokeWidth={3} />
+                  </span>
+                )}
+              </button>
+            )}
 
             {activeMfs && formData.transactionId && (
               <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-bold bn">

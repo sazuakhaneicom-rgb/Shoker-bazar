@@ -12,6 +12,8 @@ export default function MobileBottomNav() {
 
   const isActive = (path) => pathname === path;
 
+  if (pathname === '/checkout') return null;
+
   return (
     <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-gray-200 shadow-[0_-2px_10px_rgba(0,0,0,0.06)]">
       <div className="grid grid-cols-5 h-16">
