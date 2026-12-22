@@ -150,7 +150,7 @@ export default function Checkout() {
   };
 
   return (
-    <div className="container py-6 md:py-10 pb-28 lg:pb-10">
+    <div className="container py-6 md:py-10 pb-32 lg:pb-10">
       {/* Minimal Distraction-Free Checkout Header */}
       <div className="mb-6 pb-4 border-b border-gray-200 flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -643,28 +643,28 @@ export default function Checkout() {
         </div>
 
         {/* Sticky Mobile Bottom Order Bar */}
-        <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-gray-200 px-4 py-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3">
-          <div>
-            <p className="text-[11px] text-gray-500 font-semibold bn">সর্বমোট</p>
-            <p className="text-lg font-extrabold text-[#e90707] leading-tight">
+        <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-gray-200 px-4 py-4 shadow-[0_-10px_28px_rgba(0,0,0,0.1)] flex items-center justify-between gap-4">
+          <div className="shrink-0">
+            <p className="text-xs text-gray-600 font-bold bn">সর্বমোট</p>
+            <p className="text-2xl font-extrabold text-[#e90707] leading-tight">
               ৳{total.toLocaleString('en-US')}
             </p>
           </div>
           <button
             type="submit"
             disabled={isProcessing}
-            className={`flex-1 max-w-[230px] btn-primary py-3 text-sm font-bold shadow-md flex items-center justify-center gap-1.5 transition ${
+            className={`flex-1 btn-primary py-4 px-5 text-base font-extrabold shadow-lg flex items-center justify-center gap-2 transition ${
               isProcessing ? 'opacity-80 cursor-wait' : ''
             }`}
           >
             {isProcessing ? (
               <>
-                <Loader2 size={16} className="animate-spin" />
+                <Loader2 size={18} className="animate-spin" />
                 <span>প্রসেস হচ্ছে...</span>
               </>
             ) : (
               <>
-                {isDeliveryReady ? <Unlock size={15} /> : <Lock size={15} />}
+                {isDeliveryReady ? <Unlock size={18} /> : <Lock size={18} />}
                 <span>অর্ডার কনফার্ম করুন</span>
               </>
             )}
