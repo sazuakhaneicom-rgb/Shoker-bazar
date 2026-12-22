@@ -150,7 +150,7 @@ export default function Checkout() {
   };
 
   return (
-    <div className="container py-6 md:py-10 pb-32 lg:pb-10">
+    <div className="container py-6 md:py-10 pb-40 lg:pb-10">
       {/* Minimal Distraction-Free Checkout Header */}
       <div className="mb-6 pb-4 border-b border-gray-200 flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -642,18 +642,18 @@ export default function Checkout() {
           </button>
         </div>
 
-        {/* Sticky Mobile Bottom Order Bar */}
-        <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-gray-200 px-4 py-4 shadow-[0_-10px_28px_rgba(0,0,0,0.1)] flex items-center justify-between gap-4">
-          <div className="shrink-0">
-            <p className="text-xs text-gray-600 font-bold bn">সর্বমোট</p>
-            <p className="text-2xl font-extrabold text-[#e90707] leading-tight">
+        {/* Sticky Mobile Bottom Order Bar (2-Row Stacked Layout) */}
+        <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-gray-200 px-4 pt-3.5 pb-4 shadow-[0_-10px_30px_rgba(0,0,0,0.12)] space-y-3">
+          <div className="flex items-center justify-between px-1">
+            <span className="text-sm font-bold text-gray-700 bn">সর্বমোট:</span>
+            <span className="text-2xl font-extrabold text-[#e90707] leading-none">
               ৳{total.toLocaleString('en-US')}
-            </p>
+            </span>
           </div>
           <button
             type="submit"
             disabled={isProcessing}
-            className={`flex-1 btn-primary py-4 px-5 text-base font-extrabold shadow-lg flex items-center justify-center gap-2 transition ${
+            className={`w-full btn-primary py-4 px-5 text-base font-extrabold shadow-lg flex items-center justify-center gap-2 transition ${
               isProcessing ? 'opacity-80 cursor-wait' : ''
             }`}
           >
