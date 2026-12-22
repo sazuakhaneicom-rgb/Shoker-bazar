@@ -130,9 +130,8 @@ export default function PaymentManager() {
                   onChange={(e) => setPm({ ...pm, [m.typeKey]: e.target.value })}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs bg-white"
                 >
-                  <option value="Send Money (Personal)">Send Money (Personal)</option>
-                  <option value="Payment (Merchant)">Payment (Merchant)</option>
-                  <option value="Cash Out (Agent)">Cash Out (Agent)</option>
+                  <option value="Send Money (Personal)">পার্সোনাল — সেন্ড মানি (Send Money)</option>
+                  <option value="Payment (Merchant)">মার্চেন্ট — পেমেন্ট (Merchant Payment)</option>
                 </select>
               </div>
             </div>

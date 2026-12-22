@@ -97,13 +97,13 @@ export default function MfsPaymentModal({
               </div>
               <div className="min-w-0 space-y-1">
                 <h2 className="text-lg sm:text-xl font-extrabold text-gray-900 leading-tight bn">
-                  {method.nameBn} পেমেন্ট করুন
+                  {method.nameBn} {method.actionLabelBn || 'সেন্ড মানি করুন'}
                 </h2>
                 <span
                   className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white"
                   style={{ backgroundColor: method.primaryColor }}
                 >
-                  <Send size={10} /> Send Money
+                  <Send size={10} /> {method.modeBadge || 'Send Money'}
                 </span>
               </div>
             </div>
@@ -142,7 +142,11 @@ export default function MfsPaymentModal({
               {/* Step 1: Recipient Number */}
               <div className="rounded-2xl border border-gray-200 bg-gray-50/70 p-4 space-y-2">
                 <p className="text-xs sm:text-sm font-bold text-gray-700 bn">
-                  ১. এই {method.nameBn} নম্বরে <span style={{ color: method.primaryColor }}>Send Money</span> করুন:
+                  ১. এই {method.nameBn} নম্বরে{' '}
+                  <span style={{ color: method.primaryColor }}>
+                    {method.actionLabelEn || 'Send Money'}
+                  </span>{' '}
+                  করুন:
                 </p>
                 <div className="flex items-center justify-between gap-2 bg-white border border-gray-200 rounded-xl px-3.5 py-2.5">
                   <span className="text-lg sm:text-xl font-mono font-extrabold text-gray-900 tracking-wide">
