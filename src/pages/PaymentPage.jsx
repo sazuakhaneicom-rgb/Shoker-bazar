@@ -141,6 +141,7 @@ export default function PaymentPage() {
         {selectedMfs ? (
           <form
             onSubmit={handleOpenGateway}
+            noValidate
             className="p-4 sm:p-5 rounded-2xl bg-gray-50 border border-gray-200 space-y-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">

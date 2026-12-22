@@ -29,6 +29,7 @@ export default function Checkout() {
   const [couponInput, setCouponInput] = useState('');
   const [couponState, setCouponState] = useState(null);
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
   const [isProcessing, setIsProcessing] = useState(false);
   const [processingStep, setProcessingStep] = useState(1);
   const [summaryOpen, setSummaryOpen] = useState(false);
@@ -111,18 +112,33 @@ export default function Checkout() {
     if (isProcessing) return;
     setError('');
 
+    const nextErrors = {};
     if (!formData.customerName.trim()) {
-      setError('অনুগ্রহ করে আপনার পুরো নাম লিখুন।');
-      return;
+      nextErrors.customerName = 'অনুগ্রহ করে আপনার পুরো নাম লিখুন।';
     }
-    if (!formData.phone.trim() || formData.phone.trim().length < 11) {
-      setError('অনুগ্রহ করে সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (যেমন: 01700000000)।');
-      return;
+    const cleanPhone = formData.phone.replace(/\s+/g, '');
+    if (!cleanPhone || cleanPhone.length < 11) {
+      nextErrors.phone = 'সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (যেমন: 01700000000)।';
     }
     if (!formData.address.trim()) {
-      setError('অনুগ্রহ করে সম্পূর্ণ ডেলিভারি ঠিকানা লিখুন।');
+      nextErrors.address = 'অনুগ্রহ করে সম্পূর্ণ ডেলিভারি ঠিকানা লিখুন।';
+    }
+    const cleanEmail = formData.email.trim();
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      nextErrors.email = 'সঠিক ইমেইল ঠিকানা লিখুন (যেমন: name@gmail.com) অথবা খালি রাখুন।';
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      setError('লাল চিহ্নিত ঘরগুলো সঠিকভাবে বাংলা বা ইংরেজিতে পূরণ করুন।');
+      const firstKey = Object.keys(nextErrors)[0];
+      const el = document.getElementById(`checkout-${firstKey}`);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el?.focus();
       return;
     }
+
+    setFieldErrors({});
 
     if (activeMfs && !formData.transactionId.trim()) {
       setMfsModalOpen(true);
@@ -219,7 +235,7 @@ export default function Checkout() {
         )}
       </div>
 
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left: Delivery Details */}
         <div className="lg:col-span-7 space-y-6">
           <div className="p-5 sm:p-6 rounded-2xl border border-gray-200 bg-white space-y-4">
@@ -239,13 +255,23 @@ export default function Checkout() {
                   পুরো নাম *
                 </label>
                 <input
+                  id="checkout-customerName"
                   type="text"
-                  required
                   value={formData.customerName}
-                  onChange={(e) => setFormData({ ...formData, customerName: e.target.value })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, customerName: e.target.value });
+                    if (fieldErrors.customerName) setFieldErrors({ ...fieldErrors, customerName: '' });
+                  }}
                   placeholder="আপনার নাম লিখুন"
-                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:border-[#e90707] outline-none"
+                  className={`w-full px-3.5 py-2.5 border rounded-xl text-sm outline-none ${
+                    fieldErrors.customerName
+                      ? 'border-red-500 bg-red-50/40'
+                      : 'border-gray-300 focus:border-[#e90707]'
+                  }`}
                 />
+                {fieldErrors.customerName && (
+                  <p className="mt-1 text-xs font-semibold text-red-600 bn">{fieldErrors.customerName}</p>
+                )}
               </div>
 
               <div>
@@ -253,13 +279,23 @@ export default function Checkout() {
                   মোবাইল নম্বর *
                 </label>
                 <input
+                  id="checkout-phone"
                   type="tel"
-                  required
                   value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, phone: e.target.value });
+                    if (fieldErrors.phone) setFieldErrors({ ...fieldErrors, phone: '' });
+                  }}
                   placeholder="01700000000"
-                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:border-[#e90707] outline-none"
+                  className={`w-full px-3.5 py-2.5 border rounded-xl text-sm outline-none ${
+                    fieldErrors.phone
+                      ? 'border-red-500 bg-red-50/40'
+                      : 'border-gray-300 focus:border-[#e90707]'
+                  }`}
                 />
+                {fieldErrors.phone && (
+                  <p className="mt-1 text-xs font-semibold text-red-600 bn">{fieldErrors.phone}</p>
+                )}
               </div>
             </div>
 
@@ -268,13 +304,23 @@ export default function Checkout() {
                 সম্পূর্ণ ডেলিভারি ঠিকানা *
               </label>
               <textarea
+                id="checkout-address"
                 rows={2}
-                required
                 value={formData.address}
-                onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                onChange={(e) => {
+                  setFormData({ ...formData, address: e.target.value });
+                  if (fieldErrors.address) setFieldErrors({ ...fieldErrors, address: '' });
+                }}
                 placeholder="বাড়ি নম্বর, রোড, এলাকা, থানা এবং জেলা লিখুন..."
-                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:border-[#e90707] outline-none"
+                className={`w-full px-3.5 py-2.5 border rounded-xl text-sm outline-none ${
+                  fieldErrors.address
+                    ? 'border-red-500 bg-red-50/40'
+                    : 'border-gray-300 focus:border-[#e90707]'
+                }`}
               />
+              {fieldErrors.address && (
+                <p className="mt-1 text-xs font-semibold text-red-600 bn">{fieldErrors.address}</p>
+              )}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -283,12 +329,24 @@ export default function Checkout() {
                   ইমেইল (ঐচ্ছিক)
                 </label>
                 <input
-                  type="email"
+                  id="checkout-email"
+                  type="text"
+                  inputMode="email"
                   value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder="demo@gmail.com"
-                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:border-[#e90707] outline-none"
+                  onChange={(e) => {
+                    setFormData({ ...formData, email: e.target.value });
+                    if (fieldErrors.email) setFieldErrors({ ...fieldErrors, email: '' });
+                  }}
+                  placeholder="name@gmail.com"
+                  className={`w-full px-3.5 py-2.5 border rounded-xl text-sm outline-none ${
+                    fieldErrors.email
+                      ? 'border-red-500 bg-red-50/40'
+                      : 'border-gray-300 focus:border-[#e90707]'
+                  }`}
                 />
+                {fieldErrors.email && (
+                  <p className="mt-1 text-xs font-semibold text-red-600 bn">{fieldErrors.email}</p>
+                )}
               </div>
 
               <div>

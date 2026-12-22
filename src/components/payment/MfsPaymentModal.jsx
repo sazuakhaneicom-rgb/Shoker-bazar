@@ -132,7 +132,7 @@ export default function MfsPaymentModal({
               </button>
             </div>
           ) : (
-            <form onSubmit={handleVerify} className="space-y-4">
+            <form onSubmit={handleVerify} noValidate className="space-y-4">
               {/* Step-by-step Instructions Card */}
               <div className="rounded-xl border border-gray-200 bg-gray-50/70 divide-y divide-gray-200 text-xs sm:text-[13px] text-gray-800 bn">
                 <div className="px-3.5 py-2.5 flex items-start gap-2">
