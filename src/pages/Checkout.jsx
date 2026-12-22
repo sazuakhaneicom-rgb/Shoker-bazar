@@ -642,29 +642,29 @@ export default function Checkout() {
           </button>
         </div>
 
-        {/* Sticky Mobile Bottom Order Bar (2-Row Stacked Layout) */}
-        <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-gray-200 px-4 pt-3.5 pb-4 shadow-[0_-10px_30px_rgba(0,0,0,0.12)] space-y-3">
-          <div className="flex items-center justify-between px-1">
-            <span className="text-sm font-bold text-gray-700 bn">সর্বমোট:</span>
-            <span className="text-2xl font-extrabold text-[#e90707] leading-none">
+        {/* Sticky Mobile Bottom Order Bar (Compact Centered Total + Bold Full-Width CTA) */}
+        <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-gray-200 px-3 pt-2 pb-2.5 shadow-[0_-8px_24px_rgba(0,0,0,0.1)] space-y-1.5">
+          <div className="flex items-center justify-center gap-1.5">
+            <span className="text-xs font-semibold text-gray-600 bn">সর্বমোট:</span>
+            <span className="text-lg font-extrabold text-[#e90707] leading-none">
               ৳{total.toLocaleString('en-US')}
             </span>
           </div>
           <button
             type="submit"
             disabled={isProcessing}
-            className={`w-full btn-primary py-4 px-5 text-base font-extrabold shadow-lg flex items-center justify-center gap-2 transition ${
+            className={`w-full btn-primary !rounded-2xl py-3.5 px-4 text-lg font-extrabold shadow-md flex items-center justify-center gap-2 transition ${
               isProcessing ? 'opacity-80 cursor-wait' : ''
             }`}
           >
             {isProcessing ? (
               <>
-                <Loader2 size={18} className="animate-spin" />
+                <Loader2 size={20} className="animate-spin" />
                 <span>প্রসেস হচ্ছে...</span>
               </>
             ) : (
               <>
-                {isDeliveryReady ? <Unlock size={18} /> : <Lock size={18} />}
+                {isDeliveryReady ? <Unlock size={20} /> : <Lock size={20} />}
                 <span>অর্ডার কনফার্ম করুন</span>
               </>
             )}
