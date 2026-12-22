@@ -4,12 +4,37 @@
   <head>
     <meta charset='UTF-8'/>
     <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
-    <title>শখের বাজার — Shokher-Bazar</title>
+    <b:include data='blog' name='all-head-content'/>
+    <title><data:blog.pageTitle/></title>
+    <meta content='index, follow, max-image-preview:large' name='robots'/>
+    <meta content='শখের বাজার, Shokher-Bazar, অনলাইন শপিং বাংলাদেশ, পাঞ্জাবি, খিমার, স্মার্ট গ্যাজেট, ক্যাশ অন ডেলিভারি, বিকাশ পেমেন্ট' name='keywords'/>
+    <meta expr:content='data:blog.pageTitle' property='og:title'/>
+    <meta content='website' property='og:type'/>
+    <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+    <meta content='https://sazuakhaneicom-rgb.github.io/Shoker-bazar/images/banners/banner-1.jpg' property='og:image'/>
+    <meta content='শখের বাজার (Shokher-Bazar) — বাংলাদেশের বিশ্বস্ত অনলাইন শপিং স্টোর। পাঞ্জাবি, খিমার, স্মার্ট গ্যাজেট ও হোম আইটেম অর্ডার করুন ক্যাশ অন ডেলিভারি, বিকাশ, নগদ ও রকেটে।' property='og:description'/>
+    <meta content='summary_large_image' name='twitter:card'/>
     <link href='https://sazuakhaneicom-rgb.github.io/Shoker-bazar/favicon.png' rel='icon' type='image/png'/>
     <link href='https://fonts.googleapis.com' rel='preconnect'/>
     <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
     <link href='https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&amp;family=Poppins:wght@400;500;600;700&amp;display=swap' rel='stylesheet'/>
     <link crossorigin='anonymous' href='https://sazuakhaneicom-rgb.github.io/Shoker-bazar/assets/index-BM6_kuki.css' rel='stylesheet'/>
+    <script type='application/ld+json'>
+      {
+        "@context": "https://schema.org",
+        "@type": "OnlineStore",
+        "name": "শখের বাজার — Shokher-Bazar",
+        "url": "https://shokerbazars.blogspot.com/",
+        "logo": "https://sazuakhaneicom-rgb.github.io/Shoker-bazar/favicon.png",
+        "telephone": "+8801571250709",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kurigram",
+          "addressRegion": "Rangpur",
+          "addressCountry": "BD"
+        }
+      }
+    </script>
     <b:skin><![CDATA[
       /* Shokher-Bazar Blogger Theme Shell */
       body { margin: 0; padding: 0; }
